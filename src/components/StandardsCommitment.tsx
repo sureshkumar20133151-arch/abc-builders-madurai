@@ -43,7 +43,7 @@ export default function StandardsCommitment() {
       {/* Background ambient texture */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
-        style={{ backgroundImage: "url('/images/danam/hh1.webp')" }}
+        style={{ backgroundImage: "url('/assets/video2/ezgif-frame-192.jpg')" }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#09150B] via-[#09150B]/90 to-[#09150B] pointer-events-none" />
 

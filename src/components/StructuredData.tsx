@@ -12,8 +12,8 @@ export default function StructuredData() {
         name: "ABC Builders",
         alternateName: "ABC Builders Civil Engineering & Turnkey EPC",
         url: baseUrl,
-        logo: `${baseUrl}/images/danam/dhlogo.webp`,
-        image: `${baseUrl}/images/danam/about-villa.webp`,
+        logo: `${baseUrl}/assets/project_villa.png`,
+        image: `${baseUrl}/assets/project_villa.png`,
         description:
           "Premier civil engineering, turnkey villa construction, structural engineering, 3D architectural visualization, and interior execution in Madurai and across Tamil Nadu.",
         telephone: "+91-88833-32499",

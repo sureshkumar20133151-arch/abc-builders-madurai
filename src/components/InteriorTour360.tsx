@@ -89,7 +89,7 @@ const ROOMS_DATA: Room360[] = [
     title: "Grand Living & Dining Atrium",
     subtitle: "Expansive 480 sq.ft living lounge featuring a 14'6\" double-height ceiling, bookmatched Italian Statuario marble, and acoustic floor-to-ceiling glass envelopes.",
     panoramaUrl: "/panoramas/living-room.jpg",
-    fallbackImage: "/images/danam/FFLiving-002.webp",
+    fallbackImage: "/panoramas/living-room.jpg",
     mapCoords: { x: 50, y: 65 },
     specs: {
       area: "480 Sq.Ft Double Volume",
@@ -182,7 +182,7 @@ const ROOMS_DATA: Room360[] = [
     title: "Presidential Master Suite with Balcony",
     subtitle: "Private luxury retreat finished with fluted Burma teak accents, herringbone natural oak flooring, walk-in dressing portal, and a sunrise-facing terrace.",
     panoramaUrl: "/panoramas/master-bedroom.jpg",
-    fallbackImage: "/images/danam/about-villa.webp",
+    fallbackImage: "/assets/project_villa.png",
     mapCoords: { x: 25, y: 35 },
     specs: {
       area: "360 Sq.Ft + 90 Sq.Ft Balcony",
@@ -257,7 +257,7 @@ const ROOMS_DATA: Room360[] = [
     title: "Modular Island Kitchen & Breakfast Lounge",
     subtitle: "Precision-engineered German modular kitchen with seamless quartz waterfall island, built-in induction & gas burners, and Vastu-compliant Agni corner layout.",
     panoramaUrl: "/panoramas/modular-kitchen.jpg",
-    fallbackImage: "/images/danam/hh1.webp",
+    fallbackImage: "/assets/video2/ezgif-frame-192.jpg",
     mapCoords: { x: 75, y: 35 },
     specs: {
       area: "240 Sq.Ft Ergonomic Layout",
@@ -324,7 +324,7 @@ const ROOMS_DATA: Room360[] = [
     title: "Private Rooftop Sky Deck & Lounge",
     subtitle: "Open-air luxury sky lounge equipped with weatherproof composite teak decking, frameless glass balustrades, ambient deck lighting, and panoramic skyline vistas.",
     panoramaUrl: "/panoramas/sky-terrace.jpg",
-    fallbackImage: "/images/danam/hh4.webp",
+    fallbackImage: "/assets/project_office.png",
     mapCoords: { x: 50, y: 15 },
     specs: {
       area: "520 Sq.Ft Open Decking",

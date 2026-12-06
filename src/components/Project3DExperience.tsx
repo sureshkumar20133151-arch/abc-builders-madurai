@@ -156,7 +156,7 @@ export const PROJECT_3D_LIST: Project3DItem[] = [
     location: "Koodal Nagar / Sikandar Chavadi, Madurai",
     builtUpArea: "3,200 Sq.Ft (G+1)",
     glbModel: "/models/modern_villa_g1.glb",
-    thumbnail: "/images/danam/FFLiving-002.webp",
+    thumbnail: "/panoramas/living-room.jpg",
     author: "Client Project Elevation (SketchUp 2026)",
     cameraTarget: "auto auto auto",
     cameraOrbit: "28deg 74deg 92%",
@@ -247,7 +247,7 @@ export const PROJECT_3D_LIST: Project3DItem[] = [
     location: "Kamarajar Salai / KK Nagar, Madurai",
     builtUpArea: "4,650 Sq.Ft (G+2)",
     glbModel: "/models/villa.glb",
-    thumbnail: "/images/danam/about-villa.webp",
+    thumbnail: "/assets/project_villa.png",
     author: "Zigurat Architecture Studio",
     cameraTarget: "0m 4.5m -5m",
     cameraOrbit: "35deg 72deg 80%",
@@ -314,7 +314,7 @@ export const PROJECT_3D_LIST: Project3DItem[] = [
     location: "Anna Nagar / Iyer Bungalow, Madurai",
     builtUpArea: "3,800 Sq.Ft (G+1)",
     glbModel: "/models/LuxuryVilla_site_draco.glb",
-    thumbnail: "/images/danam/ddhvrktrjjjln58schqk.webp",
+    thumbnail: "/assets/project_villa.png",
     author: "Zigurat Architecture Studio",
     cameraTarget: "0m 4.5m -5m",
     cameraOrbit: "35deg 72deg 80%",
@@ -369,7 +369,7 @@ export const PROJECT_3D_LIST: Project3DItem[] = [
     location: "Madurai Central / Bypass Road",
     builtUpArea: "3,650 Sq.Ft (G+2)",
     glbModel: "/models/pandian_residence.glb",
-    thumbnail: "/images/danam/about-villa.webp",
+    thumbnail: "/assets/project_villa.png",
     author: "Client Project Elevation",
     cameraTarget: "auto auto auto",
     cameraOrbit: "0deg 75deg 105%",
@@ -1050,10 +1050,10 @@ export default function Project3DExperience() {
   ];
 
   const realProjects = [
-    { name: "Rajmahal Aishvaryam", loc: "Madurai", img: "/images/danam/ddhvrktrjjjln58schqk.webp", tag: "Turnkey EPC" },
-    { name: "Theni Anandham", loc: "Aruppukottai", img: "/images/danam/l3s2jgqoz98xoktjyzvk.webp", tag: "Commercial" },
-    { name: "Ocean Peacock SR", loc: "Madurai", img: "/images/danam/FFLiving-002.webp", tag: "Luxury Residential" },
-    { name: "SACS Landmark", loc: "K.Pudhur, Madurai", img: "/images/danam/rvxn271huf5gcqqtdb46.webp", tag: "Civil Construction" }
+    { name: "Rajmahal Aishvaryam", loc: "Madurai", img: "/assets/project_villa.png", tag: "Turnkey EPC" },
+    { name: "Theni Anandham", loc: "Aruppukottai", img: "/assets/project_villa.png", tag: "Commercial" },
+    { name: "Ocean Peacock SR", loc: "Madurai", img: "/panoramas/living-room.jpg", tag: "Luxury Residential" },
+    { name: "SACS Landmark", loc: "K.Pudhur, Madurai", img: "/assets/project_villa.png", tag: "Civil Construction" }
   ];
 
   const handleOpenLeadModal = () => {

@@ -43,7 +43,7 @@ export default function ProjectsPage() {
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-forest/10 border border-brand-forest/20 text-brand-forest text-xs font-bold uppercase tracking-wider mb-4">
             <Building2 className="w-3.5 h-3.5 text-amber-500" />
-            <span>350+ Projects Completed Across South India</span>
+            <span>250+ Projects Completed Across South India</span>
           </div>
           <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tight text-text-primary mb-4">
             {t.projects.heroTitle}
@@ -240,8 +240,8 @@ export default function ProjectsPage() {
 
           <div className="bg-surface-0 border border-border-medium p-4 rounded-2xl shadow-xl">
             <BeforeAfterSlider
-              beforeImg="/images/danam/hh4.webp"
-              afterImg="/images/danam/about-villa.webp"
+              beforeImg="/assets/project_office.png"
+              afterImg="/assets/project_villa.png"
               beforeLabel="Structural RCC Skeleton (IS-456)"
               afterLabel="Turnkey Architectural Delivery"
             />

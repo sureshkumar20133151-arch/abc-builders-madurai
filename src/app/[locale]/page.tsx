@@ -120,9 +120,9 @@ export default function HomePage() {
 
           {/* Stats Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <StatCard number={350} suffix="+" label="Completed Projects Across South India" />
-            <StatCard number={10} suffix="+" label="Years of Civil Engineering Excellence" />
-            <StatCard number={100} suffix="%" label="Structural Integrity & On-Time Delivery" />
+            <StatCard number={250} suffix="+" label={t.stats.completed} />
+            <StatCard number={18} suffix="L+" label={t.stats.sqft} />
+            <StatCard number={12} suffix="+" label={t.stats.years} />
             <StatCard number={4} suffix=" Steps" label="Milestone-Driven Engineering Process" />
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function HomePage() {
               className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block rounded-2xl shadow-md border border-border-subtle"
             >
               <img
-                src="/images/danam/hh2.webp"
+                src="/assets/services_construction.png"
                 alt="Civil construction"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -182,7 +182,7 @@ export default function HomePage() {
               className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block rounded-2xl shadow-md border border-border-subtle"
             >
               <img
-                src="/images/danam/hh4.webp"
+                src="/assets/services_design.png"
                 alt="Structural steel & RCC"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -210,7 +210,7 @@ export default function HomePage() {
               className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block rounded-2xl shadow-md border border-border-subtle"
             >
               <img
-                src="/images/danam/hh1.webp"
+                src="/assets/services_finished.png"
                 alt="3D Design & Interiors"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -251,7 +251,7 @@ export default function HomePage() {
             Landmark Completed Deliveries
           </h2>
           <p className="font-ui text-sm text-text-secondary max-w-xl mx-auto mb-16">
-            A snapshot of our 350+ completed projects across Madurai and South India.
+            A snapshot of our 250+ completed residences, villas, and commercial spaces across Tamil Nadu.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -340,7 +340,7 @@ export default function HomePage() {
               href={`/${locale}/projects`}
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-forest hover:bg-brand-forest-dark text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md"
             >
-              <span>Explore All 350+ Projects</span>
+              <span>Explore All 250+ Projects</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
@@ -364,21 +364,17 @@ export default function HomePage() {
         <div className="flex animate-[marquee_35s_linear_infinite] whitespace-nowrap gap-12 text-white/85 items-center text-xs font-mono tracking-widest uppercase">
           {[...Array(3)].map((_, listIdx) => (
             <React.Fragment key={listIdx}>
-              <span className="text-brand-leaf-light font-bold">ABC BUILDERS</span>
+              <span className="text-brand-leaf-light font-bold">ABC BUILDERS MADURAI</span>
               <span className="text-amber-400">•</span>
               <span>IS 456 STRUCTURAL CODE</span>
               <span className="text-amber-400">•</span>
-              <span>JCI MEMBER</span>
+              <span>TNRERA COMPLIANT</span>
               <span className="text-amber-400">•</span>
-              <span>BNI MEMBER</span>
+              <span>100% VASTU ARCHITECTURE</span>
               <span className="text-amber-400">•</span>
-              <span>YOUNG INDIANS (YI)</span>
+              <span>12+ YEARS EXCELLENCE</span>
               <span className="text-amber-400">•</span>
-              <span>ROTARY INTERNATIONAL</span>
-              <span className="text-amber-400">•</span>
-              <span>10+ YEARS EXCELLENCE</span>
-              <span className="text-amber-400">•</span>
-              <span>350+ PROJECTS HANDED OVER</span>
+              <span>250+ PROJECTS HANDED OVER</span>
               <span className="text-amber-400">•</span>
             </React.Fragment>
           ))}
@@ -388,7 +384,7 @@ export default function HomePage() {
       {/* 7. Final Call to Action */}
       <section className="relative py-28 bg-[#09150B] text-white text-center overflow-hidden">
         <img
-          src="/images/danam/hh5.webp"
+          src="/assets/video3/ezgif-frame-192.jpg"
           alt="ABC Builders landmark site"
           className="absolute inset-0 w-full h-full object-cover opacity-25"
         />

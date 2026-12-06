@@ -20,75 +20,75 @@ export default function ClientTestimonials() {
   const testimonials = [
     {
       id: "review-1",
-      name: "Er. Senthil Kumar & Meenakshi",
-      role: "Homeowners (G+1 Contemporary Villa)",
-      location: "Koodal Nagar, Madurai",
-      handover: "Handed over in 142 Days",
-      date: "October 2024",
-      sqft: "2,850 Sq.Ft",
+      name: "Ramesh Krishnan",
+      role: "Homeowner (G+1 Contemporary Villa)",
+      location: "KK Nagar, Madurai",
+      handover: "Handed over in 10 Months",
+      date: "January 2025",
+      sqft: "3,800 Sq.Ft",
       savings: "Zero Price Escalation",
       rating: 5,
       avatarColor: "bg-emerald-600",
-      initial: "S",
-      image: "/images/danam/FFLiving-002.webp",
-      highlight: "Delivered 8 days ahead of schedule with zero price escalation",
+      initial: "R",
+      image: "/assets/video2/ezgif-frame-192.jpg",
+      highlight: "3D model matched the finished residence to the finest detail",
       review:
-        "Building our first home was terrifying because everyone warned us about contractor delays and endless budget hikes. ABC Builders gave us an itemized BOQ before digging the first pit. We had live daily WhatsApp photo updates, and we walked through our 3D model beforehand. The final bill matched the first quote to the rupee.",
+        "ABC Builders converted our draft requirements into a stunning multi-level residence. The 3D interactive models were accurate, and the structural strength exceeds expectations. We received an itemized BOQ before digging the first pit and the final bill matched to the rupee.",
       features: ["TATA Tiscon 550D Steel", "Italian Marble Finish", "Vastu Compliant Pooja"]
     },
     {
       id: "review-2",
-      name: "TSR Srijaysuriya",
-      role: "Property Owner & Investor",
-      location: "Sikandar Chavadi, Madurai",
-      handover: "Handed over in 150 Days",
-      date: "August 2024",
-      sqft: "3,200 Sq.Ft (G+1 Villa)",
-      savings: "IS-456 Concrete Certified",
+      name: "Senthil Kumar",
+      role: "Professor & Homeowner",
+      location: "Thillai Nagar, Trichy",
+      handover: "Handed over in 11 Months",
+      date: "November 2024",
+      sqft: "4,200 Sq.Ft (G+1 Bungalow)",
+      savings: "TNRERA & IS-456 Certified",
       rating: 5,
       avatarColor: "bg-amber-600",
-      initial: "T",
-      image: "/images/danam/about-villa.webp",
-      highlight: "Neat finishing quality and rigorous on-site supervision",
+      initial: "S",
+      image: "/assets/project_villa.png",
+      highlight: "Transparent billing and absolute adherence to TNRERA guidelines",
       review:
-        "ABC Builders construction service is top-notch in Madurai. The senior engineer explained every milestone clearly — from column casting to 28-day curing tests. Their 3D exterior visualization saved us from making a costly mistake with the balcony facade louvers. Highly disciplined team.",
+        "Extremely professional team. Their transparent billing and absolute adherence to TNRERA guidelines made the building process stress-free. The senior engineer explained every milestone clearly — from column casting to 28-day curing tests.",
       features: ["Ultratech M25 RMC", "Acoustic UPVC Glass", "Double Balcony Deck"]
     },
     {
       id: "review-3",
-      name: "K. Rengasamy",
-      role: "Managing Director, Anandham Group",
-      location: "Aruppukottai",
-      handover: "Handed over in 10 Months",
-      date: "January 2024",
-      sqft: "Multi-Storey Showroom",
-      savings: "Commercial EPC Scope",
+      name: "Arun Alagappan",
+      role: "Managing Director",
+      location: "Anna Nagar, Chennai",
+      handover: "Handed over in 12 Months",
+      date: "August 2024",
+      sqft: "6,500 Sq.Ft Commercial",
+      savings: "Turnkey EPC Scope",
       rating: 5,
       avatarColor: "bg-indigo-600",
-      initial: "K",
-      image: "/images/danam/l3s2jgqoz98xoktjyzvk.webp",
-      highlight: "Column-free retail floor plate delivered without business downtime",
+      initial: "A",
+      image: "/assets/project_office.png",
+      highlight: "Dark-grey contemporary facade matches the exact 3D visualization",
       review:
-        "Good site supervision and proper planning throughout the commercial showroom construction. The clear span portal beams and heavy front shutter access were executed with laser-level precision. Progress updates were accurate and execution was completely transparent.",
+        "The finished dark-grey contemporary facade matches the exact visualization shown to us. Clean work, prompt handovers, and premium materials. Column-free spans and glass curtain walls were executed with laser-level precision.",
       features: ["Heavy RCC Column Grids", "Fire Sprinkler Provision", "Commercial Glass Facade"]
     },
     {
       id: "review-4",
-      name: "Dr. A. Venkatesh",
-      role: "Senior Consultant",
-      location: "K.Pudhur, Madurai",
-      handover: "Handed over in 115 Days",
+      name: "Dr. Kavitha Sundaram",
+      role: "Homeowner",
+      location: "RS Puram, Coimbatore",
+      handover: "Handed over in 14 Months",
       date: "May 2024",
-      sqft: "Healthcare Clinic Renovation",
-      savings: "Turnkey EPC Contract",
+      sqft: "8,400 Sq.Ft Boutique Residences",
+      savings: "Fixed-Price Contract",
       rating: 5,
       avatarColor: "bg-teal-600",
-      initial: "D",
-      image: "/images/danam/rvxn271huf5gcqqtdb46.webp",
-      highlight: "Acoustic noise isolation & hygienic medical floor finish",
+      initial: "K",
+      image: "/assets/project_apartment.png",
+      highlight: "Single dedicated engineering team from soil test to key handover",
       review:
-        "We appreciated the clear estimate, fixed timeline, and regular progress updates. It was easy to work with a single dedicated engineering team for the whole renovation without having to coordinate separate carpenters, electricians, and painters.",
-      features: ["Saint-Gobain Acoustic Glass", "Antibacterial Wall Coating", "Concealed Medical Conduit"]
+        "We appreciated the clear estimate, fixed timeline, and regular progress updates. It was easy to work with a single dedicated engineering team for the entire project without having to coordinate separate contractors.",
+      features: ["Saint-Gobain Acoustic Glass", "Cool-Roof Waterproofing", "Concealed MEP Conduit"]
     }
   ];
 
@@ -132,7 +132,7 @@ export default function ClientTestimonials() {
               </div>
               <div className="text-left font-mono text-xs">
                 <strong className="text-text-primary font-bold">4.9 / 5.0</strong>
-                <span className="text-text-tertiary block text-[10px]">Over 350+ Projects Handed Over</span>
+                <span className="text-text-tertiary block text-[10px]">Over 250+ Projects Handed Over</span>
               </div>
             </div>
 
@@ -269,7 +269,7 @@ export default function ClientTestimonials() {
         {/* Bottom Social Proof Bar */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
           {[
-            { stat: "350+", label: "Civil Projects Handed Over", sub: "Across Madurai & South TN" },
+            { stat: "250+", label: "Civil Projects Handed Over", sub: "Across Madurai & South TN" },
             { stat: "0%", label: "Budget Escalation Rate", sub: "Guaranteed in Legal Contract" },
             { stat: "150 Days", label: "Average Villa Turnkey Delivery", sub: "Milestone-Tracked Gantt" },
             { stat: "100%", label: "Vastu & Structural IS-456", sub: "Earthquake Zone-III Certified" }
