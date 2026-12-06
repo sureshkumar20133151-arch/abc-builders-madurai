@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ProjectItem, Project360Room } from "@/data/projectsData";
 import {
   X,
@@ -755,9 +756,7 @@ export default function ProjectInteractiveModal({
     }
   };
 
-  if (!project) return null;
-
-  const currentRoom = project.rooms360[selectedRoomIdx] || project.rooms360[0];
+  const currentRoom = project?.rooms360[selectedRoomIdx] || project?.rooms360[0];
 
   const handleOpenLeadModal = () => {
     onClose();
@@ -765,6 +764,7 @@ export default function ProjectInteractiveModal({
   };
 
   const handleOpenWhatsApp = () => {
+    if (!project) return;
     const msg = encodeURIComponent(
       `Hi ABC Builders, I am reviewing the 3D Elevation & 360° VR View for "${project.title}" (${project.location}) and would like to build a similar project.`
     );
@@ -772,17 +772,29 @@ export default function ProjectInteractiveModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/55 backdrop-blur-sm animate-in fade-in duration-200 select-none"
-      onClick={onClose}
-    >
-      <div
-        ref={modalContainerRef}
-        onClick={(e) => e.stopPropagation()}
-        className={`bg-[#0b0e14] border border-white/20 ring-1 ring-white/15 rounded-2xl sm:rounded-3xl w-full max-w-3xl lg:max-w-4xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.75)] flex flex-col transition-all duration-300 ${
-          isFullscreen ? "fixed inset-0 rounded-none max-w-none h-full z-50" : "max-h-[82vh]"
-        }`}
-      >
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          key="project-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: "easeOut" }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/55 backdrop-blur-sm select-none"
+          onClick={onClose}
+        >
+          <motion.div
+            key="project-modal-card"
+            ref={modalContainerRef}
+            initial={{ opacity: 0, scale: 0.92, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 16 }}
+            transition={{ type: "spring", stiffness: 320, damping: 26 }}
+            onClick={(e) => e.stopPropagation()}
+            className={`bg-[#0b0e14] border border-white/20 ring-1 ring-white/15 rounded-2xl sm:rounded-3xl w-full max-w-3xl lg:max-w-4xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.75)] flex flex-col transition-all duration-300 ${
+              isFullscreen ? "fixed inset-0 rounded-none max-w-none h-full z-50" : "max-h-[82vh]"
+            }`}
+          >
         {/* Modal Top Header Bar */}
         <div className="bg-[#0e121a] px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-b border-white/10 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2.5 sm:gap-3 shrink-0">
           <div className="flex items-center justify-between w-full sm:w-auto gap-2">
@@ -1197,9 +1209,9 @@ export default function ProjectInteractiveModal({
               <div className="absolute top-4 left-4 z-20 pointer-events-none">
                 <div className="bg-[#0b0e14]/90 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full text-white text-xs font-mono flex items-center gap-2 shadow-lg">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-bold text-amber-300 uppercase tracking-wider">{currentRoom.name}</span>
+                  <span className="font-bold text-amber-300 uppercase tracking-wider">{currentRoom?.name}</span>
                   <span className="text-white/30">|</span>
-                  <span className="text-white/70 text-[11px]">{currentRoom.specs}</span>
+                  <span className="text-white/70 text-[11px]">{currentRoom?.specs}</span>
                 </div>
               </div>
 
@@ -1423,7 +1435,9 @@ export default function ProjectInteractiveModal({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
