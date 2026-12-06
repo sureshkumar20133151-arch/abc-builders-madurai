@@ -773,14 +773,14 @@ export default function ProjectInteractiveModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/55 backdrop-blur-sm animate-in fade-in duration-200 select-none"
       onClick={onClose}
     >
       <div
         ref={modalContainerRef}
         onClick={(e) => e.stopPropagation()}
-        className={`bg-[#0b0e14] border border-white/20 rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl flex flex-col transition-all duration-300 ${
-          isFullscreen ? "fixed inset-0 rounded-none max-w-none h-full z-50" : "max-h-[92vh]"
+        className={`bg-[#0b0e14] border border-white/20 ring-1 ring-white/15 rounded-2xl sm:rounded-3xl w-full max-w-3xl lg:max-w-4xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.75)] flex flex-col transition-all duration-300 ${
+          isFullscreen ? "fixed inset-0 rounded-none max-w-none h-full z-50" : "max-h-[82vh]"
         }`}
       >
         {/* Modal Top Header Bar */}
