@@ -3,11 +3,18 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import ScrollCanvas from "@/components/ScrollCanvas";
-import { CheckCircle2, ChevronRight, Play, Star } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import Project3DExperience from "@/components/Project3DExperience";
+import InteriorTour360 from "@/components/InteriorTour360";
+import StandardsCommitment from "@/components/StandardsCommitment";
+import ConstructionCostCalculator from "@/components/ConstructionCostCalculator";
+import FreeConsultationOffer from "@/components/FreeConsultationOffer";
+import TrustedClients from "@/components/TrustedClients";
+import ClientTestimonials from "@/components/ClientTestimonials";
+import HomeFAQ from "@/components/HomeFAQ";
+import MobileQuickBar from "@/components/MobileQuickBar";
+import ProjectInteractiveModal from "@/components/ProjectInteractiveModal";
+import { ALL_PROJECTS, ProjectItem } from "@/data/projectsData";
+import { ChevronRight, Star, ShieldCheck, Award, Building2, CheckCircle2, Rotate3D, Compass, Eye } from "lucide-react";
 
 // Custom Stat Counter Component
 function StatCard({ number, label, suffix = "" }: { number: number; label: string; suffix?: string }) {
@@ -22,11 +29,11 @@ function StatCard({ number, label, suffix = "" }: { number: number; label: strin
           const end = number;
           if (start === end) return;
           
-          const totalDuration = 2000; // 2 seconds
+          const totalDuration = 2000;
           const incrementTime = Math.max(Math.floor(totalDuration / end), 30);
           
           const timer = setInterval(() => {
-            start += Math.ceil(end / 60); // increment steps
+            start += Math.ceil(end / 60);
             if (start >= end) {
               clearInterval(timer);
               setCount(end);
@@ -50,9 +57,9 @@ function StatCard({ number, label, suffix = "" }: { number: number; label: strin
   return (
     <div
       ref={cardRef}
-      className="bg-surface-0 border border-brand-teak/30 p-5 md:p-8 flex flex-col justify-between min-h-[160px] text-left hover:border-brand-teak transition-all duration-300 select-none"
+      className="bg-surface-0 border border-brand-forest/20 p-8 flex flex-col justify-between min-h-[160px] text-left hover:border-brand-forest transition-all duration-300 shadow-sm rounded-xl select-none"
     >
-      <span className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-brand-teak mb-2">
+      <span className="font-display text-4xl md:text-5xl font-bold text-brand-forest mb-2">
         {count}
         {suffix}
       </span>
@@ -65,28 +72,15 @@ function StatCard({ number, label, suffix = "" }: { number: number; label: strin
 
 export default function HomePage() {
   const { locale, t } = useLanguage();
-  const [modalVideo, setModalVideo] = useState<string | null>(null);
 
-  const testimonials = [
-    {
-      name: "Ramesh Krishnan",
-      city: "Madurai",
-      quote: "ABC Builders converted our draft requirements into a stunning multi-level residence. The 3D models were accurate, and structural strength exceeds expectations.",
-      rating: 5,
-    },
-    {
-      name: "Senthil Kumar",
-      city: "Trichy",
-      quote: "Extremely professional team. Their transparent billing and absolute adherence to TNRERA guidelines made the building process stress-free.",
-      rating: 5,
-    },
-    {
-      name: "Arun Alagappan",
-      city: "Chennai",
-      quote: "The finished dark-grey contemporary facade matches the exact visualization shown to us. Clean work, prompt handovers, and premium materials.",
-      rating: 5,
-    },
-  ];
+  const handleOpenLeadModal = () => {
+    window.dispatchEvent(new CustomEvent("open-lead-modal"));
+  };
+
+  const [modalProject, setModalProject] = useState<ProjectItem | null>(null);
+  const [modalTab, setModalTab] = useState<"3d" | "360" | "specs" | "before-after">("3d");
+
+  const danamFeaturedProjects = ALL_PROJECTS.slice(0, 4);
 
   return (
     <div className="relative w-full">
@@ -96,128 +90,143 @@ export default function HomePage() {
       </section>
 
       {/* 2. Hero Unpin CTA & Stats Section */}
-      <section className="relative py-24 blueprint-grid text-center overflow-hidden border-t border-border-subtle">
+      <section className="relative py-20 blueprint-grid text-center overflow-hidden border-t border-border-subtle">
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-          <div className="max-w-3xl mx-auto mb-16">
-            <h2 className="font-display text-3xl md:text-5xl font-medium text-text-primary tracking-tight mb-6">
+          <div className="max-w-3xl mx-auto mb-14">
+            <span className="inline-block px-3 py-1 rounded-full bg-brand-forest/10 border border-brand-forest/20 text-brand-forest text-xs font-bold uppercase tracking-wider mb-4">
+              Building Better Spaces • Creating Lasting Value
+            </span>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-text-primary tracking-tight mb-4">
               {t.hero.ready}
             </h2>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4">
-              <Link
-                href={`/${locale}/contact`}
-                className="w-full sm:w-auto bg-brand-teak hover:bg-brand-teal text-surface-0 font-semibold px-6 py-3.5 text-xs uppercase tracking-widest transition-all duration-300"
+            <p className="font-ui text-sm md:text-base text-text-secondary max-w-xl mx-auto mb-8 leading-relaxed">
+              Tell us what you plan to build or renovate. Our senior civil engineering team will guide you with transparent BOQ pricing and 3D architectural models.
+            </p>
+            <div className="flex flex-wrap justify-center items-center gap-4">
+              <button
+                onClick={handleOpenLeadModal}
+                className="bg-brand-forest hover:bg-brand-forest-dark text-white font-bold px-7 py-3.5 rounded-lg text-xs uppercase tracking-widest transition-all duration-300 shadow-md cursor-pointer"
               >
-                {t.hero.ctaEstimate}
-              </Link>
+                Request a Free Quote
+              </button>
               <Link
                 href={`/${locale}/projects`}
-                className="w-full sm:w-auto border border-brand-teak hover:bg-brand-teak hover:text-white text-brand-teak font-semibold px-6 py-3.5 text-xs uppercase tracking-widest transition-all duration-300"
+                className="border border-brand-forest hover:bg-brand-forest hover:text-white text-brand-forest font-bold px-7 py-3.5 rounded-lg text-xs uppercase tracking-widest transition-all duration-300"
               >
-                {t.hero.ctaProjects}
+                Explore 3D Projects
               </Link>
             </div>
           </div>
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mt-12">
-            <StatCard number={250} suffix="+" label={t.stats.completed} />
-            <StatCard number={18} suffix="L+" label={t.stats.sqft} />
-            <StatCard number={12} suffix="" label={t.stats.years} />
-            <StatCard number={24} suffix="" label={t.stats.districts} />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            <StatCard number={350} suffix="+" label="Completed Projects Across South India" />
+            <StatCard number={10} suffix="+" label="Years of Civil Engineering Excellence" />
+            <StatCard number={100} suffix="%" label="Structural Integrity & On-Time Delivery" />
+            <StatCard number={4} suffix=" Steps" label="Milestone-Driven Engineering Process" />
           </div>
         </div>
       </section>
 
-      {/* 3. Services Strip (3 Cards with video frames as backgrounds) */}
-      <section className="py-24 bg-surface-1 border-t border-b border-border-subtle text-center">
+      {/* 3. Interactive 3D Project Experience (Exterior Walkaround) */}
+      <Project3DExperience />
+
+      {/* 4. 360° Interior Room-by-Room Architectural Walkthrough */}
+      <InteriorTour360 />
+
+      {/* 4. Core Offerings Grid */}
+      <section className="py-24 bg-surface-0 border-b border-border-subtle text-center">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight text-text-primary mb-2">
+          <span className="text-brand-forest font-mono text-xs uppercase tracking-widest mb-2 block font-bold">
+            Our Expertise
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-text-primary mb-3">
             {t.services.title}
           </h2>
           <p className="font-ui text-sm text-text-secondary tracking-wide mb-16 max-w-xl mx-auto">
-            {t.services.subtitle}
+            Design, Civil Construction, Structural Steel, Interiors & Renovation — All Under One Roof.
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Card 1: Design */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {/* Card 1: Civil Construction */}
             <Link
               href={`/${locale}/services`}
-              className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block active:scale-[0.98] transition-transform"
+              className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block rounded-2xl shadow-md border border-border-subtle"
             >
               <img
-                src="/assets/services_design.png"
-                alt="Design blueprint"
+                src="/images/danam/hh2.webp"
+                alt="Civil construction"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/60 group-hover:bg-black/45 transition-colors duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent group-hover:via-black/35 transition-colors duration-500" />
               <div className="absolute inset-0 p-8 flex flex-col justify-end text-left text-white z-10">
-                <span className="text-brand-teak font-mono text-[10px] tracking-widest uppercase mb-2">
+                <span className="text-brand-leaf-light font-mono text-[11px] tracking-widest uppercase mb-1.5 font-bold">
                   Phase 01
                 </span>
-                <h3 className="font-display text-2xl font-semibold mb-2 group-hover:text-brand-teak transition-colors">
-                  {t.services.design.title}
+                <h3 className="font-display text-2xl font-bold mb-2 group-hover:text-brand-leaf-light transition-colors">
+                  Civil Construction
                 </h3>
-                <p className="font-ui text-xs text-white/70 line-clamp-3 leading-relaxed mb-4">
-                  {t.services.design.desc}
+                <p className="font-ui text-xs text-white/80 line-clamp-3 leading-relaxed mb-4">
+                  Turnkey residential houses, luxury villas, commercial retail buildings, and industrial facilities.
                 </p>
-                <div className="flex items-center gap-1 text-xs text-brand-teak font-semibold uppercase tracking-widest mt-auto">
-                  <span>Learn More</span>
+                <div className="flex items-center gap-1 text-xs text-brand-leaf-light font-bold uppercase tracking-widest mt-auto">
+                  <span>Explore Offerings</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             </Link>
 
-            {/* Card 2: Structure */}
+            {/* Card 2: Structural Works */}
             <Link
               href={`/${locale}/services`}
-              className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block active:scale-[0.98] transition-transform"
+              className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block rounded-2xl shadow-md border border-border-subtle"
             >
               <img
-                src="/assets/services_construction.png"
-                alt="Structure construction"
+                src="/images/danam/hh4.webp"
+                alt="Structural steel & RCC"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/60 group-hover:bg-black/45 transition-colors duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent group-hover:via-black/35 transition-colors duration-500" />
               <div className="absolute inset-0 p-8 flex flex-col justify-end text-left text-white z-10">
-                <span className="text-brand-teak font-mono text-[10px] tracking-widest uppercase mb-2">
+                <span className="text-brand-leaf-light font-mono text-[11px] tracking-widest uppercase mb-1.5 font-bold">
                   Phase 02
                 </span>
-                <h3 className="font-display text-2xl font-semibold mb-2 group-hover:text-brand-teak transition-colors">
-                  {t.services.build.title}
+                <h3 className="font-display text-2xl font-bold mb-2 group-hover:text-brand-leaf-light transition-colors">
+                  Structural & Steel Works
                 </h3>
-                <p className="font-ui text-xs text-white/70 line-clamp-3 leading-relaxed mb-4">
-                  {t.services.build.desc}
+                <p className="font-ui text-xs text-white/80 line-clamp-3 leading-relaxed mb-4">
+                  Seismic-resistant RCC frames, structural steel erection, mezzanine floors, and PEB industrial sheds.
                 </p>
-                <div className="flex items-center gap-1 text-xs text-brand-teak font-semibold uppercase tracking-widest mt-auto">
-                  <span>Learn More</span>
+                <div className="flex items-center gap-1 text-xs text-brand-leaf-light font-bold uppercase tracking-widest mt-auto">
+                  <span>Explore Offerings</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             </Link>
 
-            {/* Card 3: Finishing */}
+            {/* Card 3: 3D Design & Interior */}
             <Link
               href={`/${locale}/services`}
-              className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block active:scale-[0.98] transition-transform"
+              className="relative aspect-video lg:aspect-[4/5] overflow-hidden group select-none block rounded-2xl shadow-md border border-border-subtle"
             >
               <img
-                src="/assets/services_finished.png"
-                alt="Finished residence"
+                src="/images/danam/hh1.webp"
+                alt="3D Design & Interiors"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/60 group-hover:bg-black/45 transition-colors duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent group-hover:via-black/35 transition-colors duration-500" />
               <div className="absolute inset-0 p-8 flex flex-col justify-end text-left text-white z-10">
-                <span className="text-brand-teak font-mono text-[10px] tracking-widest uppercase mb-2">
+                <span className="text-brand-leaf-light font-mono text-[11px] tracking-widest uppercase mb-1.5 font-bold">
                   Phase 03
                 </span>
-                <h3 className="font-display text-2xl font-semibold mb-2 group-hover:text-brand-teak transition-colors">
-                  {t.services.finish.title}
+                <h3 className="font-display text-2xl font-bold mb-2 group-hover:text-brand-leaf-light transition-colors">
+                  3D Design & Turnkey Fit-Outs
                 </h3>
-                <p className="font-ui text-xs text-white/70 line-clamp-3 leading-relaxed mb-4">
-                  {t.services.finish.desc}
+                <p className="font-ui text-xs text-white/80 line-clamp-3 leading-relaxed mb-4">
+                  2D floor plans, realistic 3D elevation renders, MEP engineering, and premium interior woodworks.
                 </p>
-                <div className="flex items-center gap-1 text-xs text-brand-teak font-semibold uppercase tracking-widest mt-auto">
-                  <span>Learn More</span>
+                <div className="flex items-center gap-1 text-xs text-brand-leaf-light font-bold uppercase tracking-widest mt-auto">
+                  <span>Explore Offerings</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
@@ -226,187 +235,202 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Featured Projects */}
-      <section className="py-24 bg-surface-0 text-center">
+      {/* 5. The Standards We Work By (IS-456, BOQ, On-Time Handover) */}
+      <StandardsCommitment />
+
+      {/* 5B. Construction Cost Calculator (30-Second Instant Estimate) */}
+      <ConstructionCostCalculator />
+
+      {/* 6. Landmark Completed Projects */}
+      <section className="py-24 bg-surface-1 text-center">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <span className="text-brand-teak font-mono text-xs uppercase tracking-widest mb-2 block">
-            Portfolio
+          <span className="text-brand-forest font-mono text-xs uppercase tracking-widest mb-2 block font-bold">
+            Portfolio Showcase
           </span>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-text-primary tracking-tight mb-16">
-            Featured Projects
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-text-primary tracking-tight mb-3">
+            Landmark Completed Deliveries
           </h2>
+          <p className="font-ui text-sm text-text-secondary max-w-xl mx-auto mb-16">
+            A snapshot of our 350+ completed projects across Madurai and South India.
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {[
-              {
-                title: "The Hero Residence",
-                img: "/assets/video2/ezgif-frame-192.jpg",
-                location: "Madurai",
-                type: "Residential G+1",
-                area: "3,800 Sq.Ft",
-              },
-              {
-                title: "HMS Colony",
-                img: "/assets/project_villa.png",
-                location: "Trichy",
-                type: "Residential Bungalow",
-                area: "4,200 Sq.Ft",
-              },
-              {
-                title: "Sleek Corporate Block",
-                img: "/assets/project_office.png",
-                location: "Chennai",
-                type: "Commercial Office",
-                area: "12,000 Sq.Ft",
-              },
-              {
-                title: "Modern Apartment Complex",
-                img: "/assets/project_apartment.png",
-                location: "Coimbatore",
-                type: "Apartment Block",
-                area: "16,500 Sq.Ft",
-              },
-            ].map((p, idx) => (
-              <div key={idx} className="flex flex-col text-left group">
-                <div className="relative aspect-[3/2] w-full overflow-hidden mb-4 bg-surface-1">
+            {danamFeaturedProjects.map((p) => (
+              <div key={p.id} className="flex flex-col text-left group bg-surface-0 border border-border-subtle hover:border-brand-forest/40 rounded-3xl p-3 sm:p-4 shadow-sm hover:shadow-xl transition-all duration-300">
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-stone-900 border border-border-subtle group">
                   <img
                     src={p.img}
                     alt={p.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute top-4 left-4 bg-surface-0/90 text-text-primary font-mono text-[9px] px-2 py-0.5 uppercase tracking-widest">
-                    {p.type}
+                  <div className="absolute top-3.5 left-3.5 bg-black/80 backdrop-blur-md text-white font-mono text-[9px] px-3 py-1 uppercase tracking-widest rounded-full border border-white/20">
+                    {p.badge}
+                  </div>
+
+                  {/* Hover Quick Action Buttons */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => { setModalProject(p); setModalTab("3d"); }}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-forest hover:bg-brand-forest-dark text-white text-xs font-bold uppercase tracking-wider transition-transform hover:scale-105 shadow-lg cursor-pointer"
+                      >
+                        <Rotate3D className="w-3.5 h-3.5 text-amber-300" />
+                        <span>3D Exterior</span>
+                      </button>
+
+                      <button
+                        onClick={() => { setModalProject(p); setModalTab("360"); }}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#0b0e14]/95 hover:bg-[#0b0e14] border border-emerald-400/60 text-emerald-300 text-xs font-bold uppercase tracking-wider transition-transform hover:scale-105 shadow-lg cursor-pointer"
+                      >
+                        <Compass className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>360° VR Tour</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="font-display text-lg md:text-xl font-semibold text-text-primary group-hover:text-brand-teak transition-colors">
-                      {p.title}
-                    </h4>
-                    <span className="font-ui text-xs text-text-secondary">
-                      {p.location} · {p.area}
+
+                <div className="flex flex-col justify-between mt-3 px-1">
+                  <div className="flex justify-between items-start gap-2">
+                    <div>
+                      <h4 className="font-display text-lg md:text-xl font-bold text-text-primary group-hover:text-brand-forest transition-colors">
+                        {p.title}
+                      </h4>
+                      <span className="font-ui text-xs text-text-secondary">
+                        {p.location} • {p.area}
+                      </span>
+                    </div>
+
+                    <span className="text-[10px] font-mono text-emerald-600 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 whitespace-nowrap">
+                      IS-456 Certified
                     </span>
                   </div>
-                  <Link
-                    href={`/${locale}/projects`}
-                    className="py-1 text-xs text-brand-teak border-b border-transparent group-hover:border-brand-teak transition-all duration-300 font-semibold tracking-wider uppercase flex items-center gap-1"
-                  >
-                    View Project
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 5. Testimonials Strip */}
-      <section className="py-24 bg-surface-1 border-t border-b border-border-subtle text-center">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <span className="text-brand-teak font-mono text-xs uppercase tracking-widest mb-2 block">
-            Testimonials
-          </span>
-          <h2 className="font-display text-3xl md:text-5xl font-medium text-text-primary tracking-tight mb-16">
-            Trusted by Families
-          </h2>
+                  {/* Card Direct Launch Action Bar */}
+                  <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-border-subtle">
+                    <button
+                      onClick={() => { setModalProject(p); setModalTab("3d"); }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-brand-forest hover:text-white text-text-primary text-xs font-semibold transition-all cursor-pointer border border-border-subtle"
+                    >
+                      <Rotate3D className="w-3.5 h-3.5 text-amber-500" />
+                      <span>3D Model</span>
+                    </button>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {testimonials.map((t, idx) => (
-              <div
-                key={idx}
-                className="bg-surface-0 border border-border-subtle p-8 flex flex-col justify-between text-left hover:border-brand-teak/50 transition-colors active:scale-[0.99]"
-              >
-                <div>
-                  <div className="flex gap-1 mb-4 text-brand-teak">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
+                    <button
+                      onClick={() => { setModalProject(p); setModalTab("360"); }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-brand-forest hover:text-white text-text-primary text-xs font-semibold transition-all cursor-pointer border border-border-subtle"
+                    >
+                      <Compass className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>360° Tour</span>
+                    </button>
+
+                    <button
+                      onClick={() => { setModalProject(p); setModalTab("specs"); }}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-brand-forest hover:bg-brand-forest/10 text-xs font-bold transition-all cursor-pointer ml-auto"
+                    >
+                      <span>Specs & BOQ →</span>
+                    </button>
                   </div>
-                  <p className="font-ui text-xs md:text-sm text-text-secondary leading-relaxed mb-6 italic">
-                    "{t.quote}"
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-display text-base font-semibold text-text-primary">
-                    {t.name}
-                  </h4>
-                  <span className="font-ui text-[10px] text-text-tertiary uppercase tracking-widest">
-                    {t.city} Client
-                  </span>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Google rating badge */}
-          <div className="mt-12 inline-flex items-center gap-2 border border-border-medium rounded-full px-6 py-2.5 bg-surface-0 shadow-sm text-[10px] sm:text-xs font-semibold">
-            <span className="text-brand-teak font-bold flex items-center gap-1">
-              4.8 <Star className="w-4 h-4 fill-current" />
-            </span>
-            <span className="text-text-secondary">
-              — ABC Builders, Madurai on Google Reviews
-            </span>
+          <div className="mt-14">
+            <Link
+              href={`/${locale}/projects`}
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-forest hover:bg-brand-forest-dark text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md"
+            >
+              <span>Explore All 350+ Projects</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 6. Compliance Badge Marquee */}
-      <section className="py-8 bg-[#1A1818] overflow-hidden select-none border-b border-white/5">
-        <div className="flex animate-[marquee_40s_linear_infinite] whitespace-nowrap gap-16 text-white/80 items-center text-xs font-mono tracking-widest uppercase">
-          {[...Array(4)].map((_, listIdx) => (
+      {/* 7. Trusted By Respected Names (Client Brand Logos Grid & Affiliations) */}
+      <TrustedClients />
+
+      {/* 8. What Our Clients Say (Verified Client Reviews & 4.9★ Rating) */}
+      <ClientTestimonials />
+
+      {/* 8B. Low-Commitment Free Plot Vastu & Structural Consultation Offer */}
+      <FreeConsultationOffer />
+
+      {/* 9. Frequently Asked Questions (FAQ Accordion with Search) */}
+      <HomeFAQ />
+
+      {/* 10. Affiliations & Certifications Marquee */}
+      <section className="py-7 bg-[#060E08] overflow-hidden select-none border-y border-white/10">
+        <div className="flex animate-[marquee_35s_linear_infinite] whitespace-nowrap gap-12 text-white/85 items-center text-xs font-mono tracking-widest uppercase">
+          {[...Array(3)].map((_, listIdx) => (
             <React.Fragment key={listIdx}>
-              <span>TNRERA COMPLIANT</span>
-              <span className="text-brand-teak">•</span>
-              <span>CMDA Approved</span>
-              <span className="text-brand-teak">•</span>
-              <span>DTCP Approved</span>
-              <span className="text-brand-teak">•</span>
-              <span>ISO 9001:2015</span>
-              <span className="text-brand-teak">•</span>
-              <span>IGBC Member</span>
-              <span className="text-brand-teak">•</span>
-              <span>12 Years Experience</span>
-              <span className="text-brand-teak">•</span>
+              <span className="text-brand-leaf-light font-bold">ABC BUILDERS</span>
+              <span className="text-amber-400">•</span>
+              <span>IS 456 STRUCTURAL CODE</span>
+              <span className="text-amber-400">•</span>
+              <span>JCI MEMBER</span>
+              <span className="text-amber-400">•</span>
+              <span>BNI MEMBER</span>
+              <span className="text-amber-400">•</span>
+              <span>YOUNG INDIANS (YI)</span>
+              <span className="text-amber-400">•</span>
+              <span>ROTARY INTERNATIONAL</span>
+              <span className="text-amber-400">•</span>
+              <span>10+ YEARS EXCELLENCE</span>
+              <span className="text-amber-400">•</span>
+              <span>350+ PROJECTS HANDED OVER</span>
+              <span className="text-amber-400">•</span>
             </React.Fragment>
           ))}
         </div>
       </section>
 
-      {/* 7. Final CTA Banner */}
-      <section className="relative py-32 bg-brand-night text-white text-center overflow-hidden">
-        {/* Nightlit frame background */}
+      {/* 7. Final Call to Action */}
+      <section className="relative py-28 bg-[#09150B] text-white text-center overflow-hidden">
         <img
-          src="/assets/video3/ezgif-frame-192.jpg"
-          alt="Completed house lit up at night"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
+          src="/images/danam/hh5.webp"
+          alt="ABC Builders landmark site"
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
         />
-        <div className="absolute inset-0 bg-[#0A1525]/60 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#09150B]/90 via-[#09150B]/80 to-[#09150B] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
-          <h2 className="font-display text-3xl md:text-6xl font-medium tracking-tight mb-4">
-            Your dream home starts with a single drawing.
+          <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-brand-leaf-light text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-500/30">
+            Start Your Milestone Today
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-4 text-white">
+            Ready to turn your plot into a landmark?
           </h2>
-          <p className="font-ui text-sm md:text-base text-white/70 max-w-xl mx-auto mb-10 leading-relaxed">
-            From a pencil sketch in Madurai to a home glowing under the stars.
-            Let's build your legacy together.
+          <p className="font-ui text-sm md:text-base text-white/80 max-w-xl mx-auto mb-10 leading-relaxed">
+            Experience complete cost transparency, certified IS-code engineering, and lifetime peace of mind.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+            <button
+              onClick={handleOpenLeadModal}
+              className="bg-brand-forest hover:bg-emerald-700 text-white font-bold px-8 py-4 rounded-xl text-xs uppercase tracking-widest transition-all duration-300 w-full sm:w-auto shadow-xl cursor-pointer"
+            >
+              Get Free Estimate & BOQ
+            </button>
             <Link
               href={`/${locale}/contact`}
-              className="bg-brand-teak hover:bg-brand-teal text-text-primary font-semibold px-8 py-4 text-xs uppercase tracking-widest transition-all duration-300 w-full sm:w-auto"
+              className="border border-white/40 hover:bg-white hover:text-black text-white font-bold px-8 py-4 rounded-xl text-xs uppercase tracking-widest transition-all duration-300 w-full sm:w-auto"
             >
-              Start Your Project
-            </Link>
-            <Link
-              href={`/${locale}/projects`}
-              className="border border-white hover:bg-white hover:text-black text-white font-semibold px-8 py-4 text-xs uppercase tracking-widest transition-all duration-300 w-full sm:w-auto"
-            >
-              See All Projects
+              Contact Our Engineers
             </Link>
           </div>
         </div>
       </section>
+
+      {/* Universal Project Interactive 3D & 360 Modal */}
+      <ProjectInteractiveModal
+        project={modalProject}
+        initialTab={modalTab}
+        onClose={() => setModalProject(null)}
+      />
+
+      {/* 12. Floating Mobile Quick-Action Bar (Call + WhatsApp + Free BOQ) */}
+      <MobileQuickBar />
     </div>
   );
 }

@@ -1,10 +1,10 @@
 "use client";
 import React, { useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { MessageSquare, Phone, Clock, MapPin, CheckCircle, ShieldAlert, Award } from "lucide-react";
+import { Phone, Clock, MapPin, CheckCircle } from "lucide-react";
 
 export default function ContactPage() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
 
   // Form states
   const [name, setName] = useState("");
@@ -14,7 +14,6 @@ export default function ContactPage() {
   const [projectType, setProjectType] = useState("");
   const [budget, setBudget] = useState("");
   const [hear, setHear] = useState("");
-  const [message, setMessage] = useState("");
   const [vastu, setVastu] = useState(false);
   const [aadhaar, setAadhaar] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -55,25 +54,47 @@ export default function ContactPage() {
 
   const manager = getRegionalManager(district);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (name && mobile && district && projectType && budget) {
       setSubmitted(true);
-      // Trigger WhatsApp API deep link redirect
-      const managerInfo = manager ? manager.name : "Ramesh Kumar";
-      const waText = `Hi ABC Builders, I submitted an enquiry:
+      const managerInfo = manager ? manager.name : "Er. Ramesh Kumar";
+
+      try {
+        await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            mobile,
+            email,
+            district,
+            projectType,
+            budget,
+            message: hear,
+            vastuPreferred: vastu,
+            aadhaarNumber: aadhaar,
+            source: "Contact Page Form",
+          }),
+        });
+      } catch (err) {
+        console.error("Failed to post contact lead to CRM API:", err);
+      }
+
+      const waText = `Hi ABC Builders, I submitted a contact enquiry:
 - Name: ${name}
 - Phone: ${mobile}
 - District: ${district}
 - Project: ${projectType}
 - Budget: ${budget}
 - Manager assigned: ${managerInfo}`;
-      
-      const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(waText)}`;
-      
+
+      const waNum = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919361599097";
+      const whatsappUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+
       setTimeout(() => {
         window.open(whatsappUrl, "_blank");
-      }, 1000);
+      }, 1200);
     }
   };
 
@@ -131,7 +152,7 @@ export default function ContactPage() {
                     {t.contact.successMsg}
                   </p>
                   <span className="font-mono text-[10px] text-text-tertiary">
-                    Redirecting to manager's WhatsApp in a second...
+                    Redirecting to manager&apos;s WhatsApp in a second...
                   </span>
                 </div>
               ) : (

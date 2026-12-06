@@ -2,10 +2,10 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import AboutTimeline from "@/components/AboutTimeline";
-import { Award, Briefcase, ChevronDown, FileText, Landmark, PhoneCall, ShieldCheck, QrCode } from "lucide-react";
+import { Award, ChevronDown, FileText, Landmark, PhoneCall, ShieldCheck, QrCode } from "lucide-react";
 
 export default function AboutPage() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const [openRole, setOpenRole] = useState<number | null>(null);
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
 

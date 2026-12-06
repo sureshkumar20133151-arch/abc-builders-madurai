@@ -1,617 +1,480 @@
-export type TranslationKeys = typeof en;
-
 export const en = {
   nav: {
     home: "Home",
-    about: "About",
     services: "Services",
     projects: "Projects",
+    virtualTour: "360° Virtual Tour",
+    blog: "Guides & Insights",
+    about: "About Us",
+    contact: "Contact Us",
+    callNow: "Call +91 98421 23456",
+    getQuote: "Get Free Quote",
+    getEstimate: "Get Free Estimate",
     process: "Process",
-    blog: "Blog",
-    contact: "Contact",
-    getEstimate: "Get Free Estimate"
+    langToggle: "English"
   },
+
   hero: {
-    badge: "ABC BUILDERS · MADURAI · EST. 2013",
-    line2: "From Blueprint",
-    line3: "to Reality.",
-    sub: "Tamil Nadu's most trusted construction partner",
-    ctaProjects: "View Our Projects",
-    ctaEstimate: "Get Free Estimate",
-    visualBadge: "3D Visualisation",
-    everyDetail: "Every detail, considered.",
-    thisCouldBe: "This could be",
-    yourHome: "your home.",
-    subText: "3D visualisation · Actual results exceed expectations",
-    ready: "Ready to start your project?",
-    design: "Design",
-    build: "Build",
-    dream: "Dream"
+    badge: "Madurai's #1 Rated Custom Home Builder",
+    titleLine1: "We Turn Your Land into",
+    titleLine2: "A Signature Dream Home",
+    line2: "We Turn Your Land into",
+    line3: "A Signature Dream Home",
+    sub: "End-to-end villa construction, CMDA/DTCP approvals, 3D architecture, and 100% Vastu-compliant homes engineered with Grade-A materials.",
+    ctaProjects: "Explore Projects",
+    ctaEstimate: "Calculate Cost",
+    everyDetail: "Engineered in Every Detail",
+    thisCouldBe: "This Could Be",
+    yourHome: "Your Dream Home",
+    subText: "Step inside with our 360 degree virtual experience.",
+    design: "Architectural 3D Design",
+    build: "Precision Civil Construction",
+    dream: "Lifetime Handover Guarantee",
+    ready: "Ready for your dream home?",
+    highlight: "Within 150 Days",
+    description: "End-to-end villa construction, CMDA/DTCP approvals, 3D architecture, and 100% Vastu-compliant homes engineered with Grade-A materials.",
+    primaryCta: "Explore 360° Virtual Tours",
+    secondaryCta: "Calculate Construction Cost",
+    trustNotice: "✓ Over 250+ Premium Homes Delivered Across Madurai & Southern TN"
   },
+
   stats: {
-    completed: "Projects Completed",
-    completedSub: "Across residential & commercial",
-    sqft: "Lakh+ Sq.ft Built",
-    sqftSub: "Delivered with zero compromises",
-    years: "Years in Tamil Nadu",
-    yearsSub: "Building trust since 2013",
-    districts: "Districts Served",
-    districtsSub: "Active across the state"
+    experienceYears: "12+",
+    experienceLabel: "Years of Excellence",
+    projectsCount: "250+",
+    projectsLabel: "Homes Built",
+    sqftBuilt: "5.2 Lakh",
+    sqftLabel: "Sq.Ft Constructed",
+    clientsCount: "100%",
+    clientsLabel: "On-Time Delivery",
+    completed: "250+ Homes Delivered",
+    sqft: "5.2 Lakh Sq.Ft Built",
+    years: "12+ Years Experience",
+    districts: "5 Districts Covered"
   },
+
+  features: {
+    title: "Why Homeowners Choose ABC Builders",
+    subTitle: "Uncompromising engineering standards, full transparency, and guaranteed completion dates.",
+    cards: [
+      {
+        id: "rera",
+        icon: "ShieldCheck",
+        title: "100% Legal & Approved",
+        desc: "Hassle-free CMDA/DTCP approvals, RERA compliance, and plan sanction management with zero hassle."
+      },
+      {
+        id: "rate",
+        icon: "Banknote",
+        title: "Fixed Cost Guarantee",
+        desc: "Detailed bill of quantities with itemized pricing. No hidden surprises or midway price escalation."
+      },
+      {
+        id: "timeline",
+        icon: "Clock",
+        title: "Strict Timeline Penalty",
+        desc: "We commit to exact completion dates in writing, with monetary compensation for any delay."
+      }
+    ]
+  },
+
   services: {
-    title: "Our Services",
-    subtitle: "We build what others can only imagine.",
-    design: {
-      title: "Design & Approval",
-      desc: "Floor planning, 3D elevation, structural design, and government approvals (TNRERA, CMDA, DTCP)."
-    },
-    build: {
-      title: "Build & Structure",
-      desc: "Raw brick-and-mortar execution, RCC columns, high-grade concrete pouring, and skeleton structure build."
-    },
-    finish: {
-      title: "Finish & Handover",
-      desc: "Premium plastering, doors and UPVC windows fitting, painting, modular kitchen, and key handover."
-    },
-    service1: {
-      title: "Residential Construction",
-      desc: "Custom high-end contemporary bungalows and houses engineered to last generations."
-    },
-    service2: {
-      title: "Commercial Buildings",
-      desc: "Sleek retail spaces, office units, and warehouses designed for business productivity."
-    },
-    service3: {
-      title: "Apartment & Multi-unit",
-      desc: "Stilt + 3 multi-family units compliant with local FSI, ventilation, and parking rules."
-    },
-    service4: {
-      title: "Renovation & Extensions",
-      desc: "Structural enhancements, layout modifications, and floor extensions with safety audits."
-    },
-    service5: {
-      title: "Interior & Turnkey",
-      desc: "Complete modular kitchens, customized false ceilings, smart lighting, and space optimization."
-    },
-    service6: {
-      title: "Land Development",
-      desc: "Plot layouts, boundary demarcation, drainage plans, and DTCP layout approval consulting."
-    },
+    title: "Our Turnkey Construction Offerings",
+    heroTitle: "Comprehensive Construction Services in Madurai",
+    heroSub: "From conceptual 3D floor plans to key handover, we manage every phase of your dream project.",
+    exploreTitle: "Our Core Offerings",
+    exploreSub: "Tailored architectural solutions for residential houses, luxury villas, and commercial spaces.",
+    subtitle: "Tailored architectural solutions for residential houses, luxury villas, and commercial spaces.",
+    estimatorTitle: "Instant Cost Estimator",
+    estimatorSub: "Get an immediate estimated budget based on your plot area and specification tier.",
+    formName: "Full Name",
+    formPhone: "Mobile Number",
+    formPlot: "Plot Area (in Sq.Ft)",
+    formCity: "Location / Area",
+    formType: "Construction Type",
+    formBtn: "Get Detailed Estimate via WhatsApp",
+    design: { title: "Architectural 3D & Vastu Drafting", desc: "Custom 3D elevations and Vastu-compliant blueprints." },
+    build: { title: "Turnkey Civil Construction", desc: "Precision structural brickwork and RCC framing." },
+    finish: { title: "Luxury Interiors & Handover", desc: "Premium marble flooring, modular kitchens, and paint finishes." },
+    service1: { title: "Turnkey Residential Construction", desc: "Complete end-to-end house construction." },
+    service2: { title: "Commercial Complex Engineering", desc: "Structural engineering and retail spaces." },
+    service3: { title: "Home Renovation & Extensions", desc: "Modernizing facades and adding extra floors." },
+    service4: { title: "3D Vastu Floor Planning", desc: "100% Vastu-compliant architectural drafting." },
+    service5: { title: "CMDA / DTCP Sanction Approvals", desc: "Hassle-free building permit approval clearance." },
+    service6: { title: "Structural Quality Audits", desc: "Third-party structural retrofitting & concrete lab audits." },
     materials: {
-      title: "Premium Material Specifications",
-      subtitle: "We never cut corners. We only partner with the industry's absolute best brands.",
-      cement: "Cement",
-      steel: "TMT Steel",
-      bricks: "Bricks",
-      waterproof: "Waterproofing",
-      tiles: "Tiles",
-      windows: "UPVC Windows",
-      electrical: "Electrical",
-      plumbing: "Plumbing"
+      title: "Grade-A Construction Materials",
+      subtitle: "We exclusively use lab-tested, top-tier materials for every structural element.",
+      steel: "TMT Steel Bars (Fe500D Grade)",
+      cement: "Cement & Concrete Matrix (53 Grade)",
+      bricks: "Wire-Cut Red Bricks & Fly-Ash Bricks",
+      sand: "Double-Washed Zone-II M-Sand",
+      waterproof: "Polymer Waterproofing Systems",
+      tiles: "Vitrified Tiles & Anti-Skid Flooring",
+      windows: "UPVC Double-Glazed Soundproof Windows",
+      electrical: "FRLS Fire-Resistant Copper Wires",
+      plumbing: "Lead-Free CPVC & UPVC Piping Systems"
     },
     estimator: {
-      title: "Smart BOQ Estimator Widget",
-      subtitle: "Calculate your approximate construction cost instantly under 2026 Tamil Nadu rates.",
-      areaLabel: "Build Area (Sq.Ft)",
+      title: "Construction BOQ Estimator",
+      subtitle: "Configure your floor plan details to calculate an estimated project cost.",
+      areaLabel: "Total Built-Up Area (Sq.Ft)",
       floorsLabel: "Number of Floors",
-      gradeLabel: "Construction Grade",
-      gradeEconomy: "Economy",
-      gradeStandard: "Standard (Most Popular)",
-      gradePremium: "Premium Luxury",
-      addonsLabel: "Optional Add-ons",
-      kitchen: "Modular Kitchen (+₹3L)",
-      ceiling: "False Ceiling (+₹1.5L)",
-      security: "CCTV & Smart Security (+₹60K)",
-      solar: "Solar Panel System (+₹2.5L)",
-      landscaping: "Garden & Landscaping (+₹1L)",
-      districtLabel: "Select Construction District",
-      subtotal: "Construction Subtotal",
-      gst: "GST (18%)",
-      total: "Total Indicative Estimate",
-      ratePerSqft: "Rate per Sq.Ft",
-      disclaimer: "Disclaimer: This estimate is indicative. Final quote is given after site inspection and design approval.",
-      pdfBtn: "Download Estimate as PDF",
-      whatsappBtn: "Send Estimate to WhatsApp"
-    }
-  },
-  about: {
-    heroTitle: "The Story of ABC Builders",
-    heroSub: "From a single pencil line to over 250 landmarks.",
-    storyTitle: "Our Foundation",
-    storyText1: "Founded in Madurai in 2013, ABC Builders was born out of a desire to build homes that are honest, structurally superior, and aesthetically modern. The same pencil that drew our first floor plan on a wooden desk still sits on our desk today—reminding us of our pledge to precision.",
-    storyText2: "Over the past 12 years, we have scaled our services across Tamil Nadu, maintaining a stellar track record of transparent documentation, RERA compliance, and absolute on-time delivery.",
-    timelineTitle: "Our Journey Across Tamil Nadu",
-    timeline: {
-      t2013: { title: "Founding in Madurai", desc: "Started with a warm desk, a yellow HB pencil, and a dream to build honest homes." },
-      t2015: { title: "Commercial Venture", desc: "Constructed our first multi-level retail complex in Trichy, expanding our footprint." },
-      t2018: { title: "50 Landmark Homes", desc: "Crossed 50 projects, solidifying our presence in southern Tamil Nadu." },
-      t2020: { title: "Metropolitan Expansion", desc: "Established branches in Chennai and Coimbatore to serve professional clients." },
-      t2022: { title: "TNRERA Adherence", desc: "Registered as a certified builder under TNRERA to guarantee client safety." },
-      t2024: { title: "ISO 9001:2015 Certification", desc: "Audited and certified for elite construction quality management standards." },
-      t2025: { title: "The Hero Residence", desc: "Began work on the contemporary multi-level residence featured in our 2026 portfolio." },
-      t2026: { title: "250+ Landmarks", desc: "Continuing to turn the dreams of families across 24 districts into solid concrete reality." }
+      districtLabel: "Project Location / District",
+      gradeLabel: "Select Construction Specification Tier",
+      gradeEconomy: "Economy Package",
+      gradeStandard: "Standard Package",
+      gradePremium: "Premium Villa Package",
+      addonsLabel: "Optional Custom Upgrades & Add-ons",
+      kitchen: "Modular Italian Kitchen & Appliances",
+      ceiling: "False Ceiling & Designer LED Lighting",
+      security: "CCTV Security System & Smart Locks",
+      solar: "Solar Rooftop Energy System (3kW)",
+      landscaping: "Terrace Garden & Exterior Landscaping",
+      subtotal: "Subtotal (Before Taxes)",
+      gst: "GST (18% Statutory Rate)",
+      total: "Estimated Net Budget",
+      disclaimer: "Estimate based on current material benchmarks. Subject to soil testing and structural audit.",
+      pdfBtn: "Download BOQ PDF Statement",
+      whatsappBtn: "Share Plan with Lead Engineer"
     },
-    teamTitle: "Our Leadership Team",
-    teamSub: "Meet the minds designing and constructing your dream space.",
-    team: [
-      { name: "Er. Ramesh Kumar", role: "Founder & Chief Architect", exp: "15 Years Exp" },
-      { name: "Er. S. Anbarasan", role: "Head of Structural Engineering", exp: "13 Years Exp" },
-      { name: "Ms. Meera Krishnan", role: "Lead Interior Designer", exp: "10 Years Exp" }
-    ],
-    certificationsTitle: "Certifications & Accreditation",
-    certificationsSub: "We maintain active compliance with national and state authorities."
+    list: [
+      {
+        id: "residential",
+        title: "Turnkey Villa Construction",
+        desc: "Complete end-to-end house construction with premium brickwork, marble flooring, and designer interiors.",
+        features: ["3D Elevations", "Vastu Planning", "Quality Audits", "10-Year Warranty"]
+      },
+      {
+        id: "commercial",
+        title: "Commercial & Retail Complexes",
+        desc: "Structural engineering, office spaces, showrooms, and multi-tenant commercial structures built to specification.",
+        features: ["Structural Certification", "Fire Safety Compliance", "Lift Integration", "High ROI Layouts"]
+      },
+      {
+        id: "renovation",
+        title: "Home Renovation & Vertical Extension",
+        desc: "Transform older independent houses, add extra floors, modernize facades, and upgrade interior layouts.",
+        features: ["Structural Retrofitting", "Modular Kitchens", "Elevation Refresh", "Waterproofing"]
+      }
+    ]
   },
+
   projects: {
-    heroTitle: "Our Work Across Tamil Nadu",
-    heroSub: "Explore our archive of 250+ contemporary houses, villas, and commercial spaces.",
-    filterAll: "All",
+    heroTitle: "Our Landmark Projects in Madurai",
+    heroSub: "Explore luxury villas, modern family residences, and commercial developments built by ABC Builders.",
+    categoryAll: "All Projects",
+    categoryResidential: "Luxury Villas",
+    categoryCommercial: "Commercial",
+    categoryOngoing: "Ongoing Sites",
+    viewDetails: "View 360° Tour",
+    scheduleVisit: "Schedule Site Visit",
+    filterTitle: "Filter Showcase",
+    filterAll: "All Types",
     filterRes: "Residential",
     filterCom: "Commercial",
-    filterGov: "Approved",
-    filterRen: "Renovations",
-    districtDropdown: "All Districts",
-    yearDropdown: "All Years",
+    filterRen: "Renovation",
+    filterGov: "Government & Institutional",
+    districtDropdown: "Filter by District",
     viewProject: "View Details",
-    sliderTitle: "Visualisation vs Reality",
-    sliderDesc: "Drag the center bar to compare our initial 3D render with the final completed house.",
-    quoteBlockTitle: "Client Testimonial",
-    enquireBtn: "Enquire About Similar Project",
+    sliderTitle: "Before & After Transformation",
+    sliderDesc: "Drag slider to see architectural progression.",
+    enquireBtn: "Enquire About This Project",
     specs: {
       location: "Location",
-      plotArea: "Plot Area",
       builtArea: "Built-up Area",
-      floors: "Floors",
-      duration: "Duration",
-      budget: "Budget Range"
-    }
-  },
-  process: {
-    heroTitle: "How We Build Your Home",
-    heroSub: "A transparent, 7-phase execution process from sketch to key handover.",
-    phases: {
-      p1: {
-        name: "Site Inspection & Soil Testing",
-        duration: "7-14 Days",
-        desc: "We analyze soil bearing capacity, check coordinates, water table levels, and plot alignment.",
-        materials: "Soil penetrometers, total station GPS layout markers.",
-        checks: "TNRERA site clearance validation, boundary alignment double-check."
-      },
-      p2: {
-        name: "Design Layout & Approvals",
-        duration: "15-30 Days",
-        desc: "We draw detailed floor plans, Vastu compliance layouts, 3D elevations, and secure local building permits.",
-        materials: "AutoCAD blueprint papers, 3D architectural modeling.",
-        checks: "CMDA/DTCP building permit approval, Vastu layout grid validation."
-      },
-      p3: {
-        name: "Foundation & Footing",
-        duration: "20-30 Days",
-        desc: "Excavation, sand filling, PCC bed, steel footing cages placement, and concrete columns starter.",
-        materials: "Coromandel/UltraTech Cement, TATA Tiscon Fe500D steel.",
-        checks: "Steel binding inspection, concrete grade compression test (M20/M25)."
-      },
-      p4: {
-        name: "Superstructure Frame",
-        duration: "30-45 Days",
-        desc: "RCC column casting, formwork, beams tieing, ground floor roof slab casting, and staircase building.",
-        materials: "Ready Mix Concrete (RMC), MS scaffolding shuttering sheets.",
-        checks: "Slab reinforcement spacing audit, concrete curing duration monitoring (21 days)."
-      },
-      p5: {
-        name: "Brickwork & Partitioning",
-        duration: "25-35 Days",
-        desc: "Laying high-quality wire-cut red bricks, lintels, lofts casting, and electrical conduit piping.",
-        materials: "BIS 1077 red clay bricks, River/M-Sand mortar, Finolex conduit pipes.",
-        checks: "Vertical plumb-line check, brick joint thickness audit, curing."
-      },
-      p6: {
-        name: "Finishing & Plastering",
-        duration: "40-60 Days",
-        desc: "Internal/external plastering, UPVC window installation, teakwood main door setup, tiling, plumbing & wiring.",
-        materials: "RAK Tiles, Asian Paints Apex, Finolex wires, Astral CPVC.",
-        checks: "Wall leveling audit, pressure test for plumbing, electrical polarity check."
-      },
-      p7: {
-        name: "Key Handover & Inspection",
-        duration: "5 Days",
-        desc: "Deep cleaning, testing all electrical appliances, modular kitchen setup, safety walkthrough, and official key handover.",
-        materials: "Brass keys, modular laminates, LED light fixtures, inspection report.",
-        checks: "Occupancy Certificate (OC) verified, deep cleanup checklist signed."
-      },
-      p8: {
-        name: "Griha Pravesh (Housewarming)",
-        duration: "2 Days",
-        desc: "Traditional South Indian housewarming ceremony with family celebration, entering the home under the stars.",
-        materials: "Mango leaf garlands, flower decorations, brass lamps, festive setups.",
-        checks: "Vastu puja double-check, family verification."
-      }
+      duration: "Construction Duration",
+      budget: "Project Budget"
     },
-    tnreraTitle: "TNRERA & Approval Compliance",
-    tnreraText: "Building code compliance protects your investment. ABC Builders guarantees 100% regulatory documentation transparency.",
-    fsiTitle: "FSI / FAR Calculator",
-    fsiSub: "Check your maximum permissible built-up area under Tamil Nadu regulations.",
-    fsiPlot: "Plot Area (Sq.Ft)",
-    fsiZone: "Select Zone type",
-    fsiZoneNormal: "Normal Residential (FSI 1.5)",
-    fsiZonePremium: "Premium FSI Road (FSI 2.0)",
-    fsiOutput: "Max Permissible Built Area",
-    vastuTitle: "Vastu Shastra Blueprint Guide",
-    vastuSub: "Learn the ideal locations for rooms according to traditional South Indian home construction.",
-    vastuEntrance: "North/East (Welcomes positive energy)",
-    vastuKitchen: "South-East (Agni corner for stove)",
-    vastuMaster: "South-West (Kubera corner for stability)",
-    vastuPooja: "North-East (Eshanya corner for prayer)",
-    vastuToggle: "Upload Floor Plan for Vastu Overlay (Simulated)",
-    faqTitle: "Regulatory & Legal FAQs",
-    faqTamilName: "சட்டம் & ஒழுங்குமுறை கேஒய்சி",
-    faqQ1: "What is an Encumbrance Certificate (EC) and why is it needed?",
-    faqA1: "EC proves that the land has no outstanding legal claims or loans. We verify EC for the past 30 years before starting any construction.",
-    faqQ2: "What is the difference between CMDA and DTCP approvals?",
-    faqA2: "CMDA governs approvals inside the Chennai Metropolitan Area. DTCP handles planning approvals for the rest of Tamil Nadu. Building on unauthorized layouts is highly risky.",
-    faqQ3: "How long does it take to get a building permit in Madurai?",
-    faqA3: "Typically 30 to 45 days. We handle the entire documentation, online submission, and licensing process on your behalf.",
-    faqQ4: "What is an Occupancy Certificate (OC) and is it mandatory?",
-    faqA4: "Yes! An OC is issued by the local authority confirming the house is constructed according to the approved plan and is safe for living. It is needed for EB service connections.",
-    gstTitle: "GST Slab Guide for Home Building",
-    gstGuide: "GST Guide (PDF)"
+    list: [
+      {
+        id: "villas-kk-nagar",
+        title: "The Royal Crest Villa",
+        location: "KK Nagar, Madurai",
+        category: "Residential",
+        area: "4,200 Sq.Ft (G+2)",
+        status: "Completed (2024)",
+        desc: "A luxury 5BHK Contemporary Villa featuring double-height ceiling, private terrace pool, and Italian marble finish.",
+        image: "/assets/hero_slider_1.png"
+      },
+      {
+        id: "residence-anna-nagar",
+        title: "Greenwood Sanctuary",
+        location: "Anna Nagar, Madurai",
+        category: "Residential",
+        area: "2,800 Sq.Ft (G+1)",
+        status: "Completed (2023)",
+        desc: "Modern 4BHK duplex residence built with smart solar roofing, courtyard garden, and custom teak wood fittings.",
+        image: "/assets/hero_slider_2.png"
+      },
+      {
+        id: "plaza-by-pass",
+        title: "Apex Business Plaza",
+        location: "Bypass Road, Madurai",
+        category: "Commercial",
+        area: "12,500 Sq.Ft (G+4)",
+        status: "Ongoing",
+        desc: "A sleek glass-facade commercial building designed for retail outlets, corporate offices, and ample basement parking.",
+        image: "/assets/hero_slider_3.png"
+      }
+    ]
   },
+
+  tour360: {
+    title: "Step Inside with 360° Interactive Virtual Tours",
+    subTitle: "Experience full 3D interactive walkthroughs of our signature interior layouts and architectural designs before construction starts.",
+    subtitle: "Experience full 3D interactive walkthroughs of our signature interior layouts and architectural designs before construction starts.",
+    badge: "⭐ Exclusive 360° Experience",
+    instruction: "Drag mouse or touch screen to rotate perspective. Click room tabs below to switch viewpoints.",
+    changeRoom: "Switch Room View",
+    fullScreen: "Fullscreen Mode",
+    getEstimate: "Get Similar House Quote",
+    viewPlan: "Download 2D Floor Plan",
+    card1Title: "Grand Living Room 360°",
+    card1Desc: "Double height ceiling lounge with panoramic glass walls.",
+    card2Title: "Master Suite 360°",
+    card2Desc: "Luxury bedroom with walk-in closet and teak wood flooring.",
+    card3Title: "Modular Kitchen 360°",
+    card3Desc: "Acrylic shutter kitchen with quartz island and built-in appliances.",
+    card4Title: "Terrace Garden 360°",
+    card4Desc: "Eco-friendly rooftop lounge with ambient lighting.",
+    scenes: [
+      {
+        id: "living-room",
+        name: "Grand Living Lounge",
+        category: "Luxury Villa",
+        desc: "Double-height living space with imported marble flooring, acoustic false ceiling, and panoramic floor-to-ceiling glass."
+      },
+      {
+        id: "master-bedroom",
+        name: "Master Bedroom Suite",
+        category: "Luxury Villa",
+        desc: "Spacious master suite featuring wooden flooring, walk-in wardrobe section, and ambient recessed LED strip lighting."
+      },
+      {
+        id: "kitchen",
+        name: "Modern Modular Kitchen",
+        category: "Interiors",
+        desc: "German-hardware acrylic shutters, quartz stone countertops, breakfast island, and built-in chimney configuration."
+      }
+    ]
+  },
+
+  about: {
+    heroTitle: "Building Legacy Homes Across Madurai Since 2013",
+    heroSub: "Founded on the principles of integrity, structural perfection, and client satisfaction.",
+    storyTitle: "Our Story & Vision",
+    storyText1: "ABC Builders was established in Madurai with a singular mission: to eliminate delays, cost overruns, and quality compromises from independent house construction.",
+    storyText2: "Over the last decade, our team of seasoned civil engineers, architects, and project managers has delivered over 250+ homes, creating spaces where families thrive for generations.",
+    teamTitle: "Meet Our Leadership",
+    teamSub: "Direct oversight from master engineers and project leads.",
+    team: [
+      {
+        name: "Er. S. Rajasekaran",
+        role: "Managing Director & Founder",
+        exp: "20+ Yrs Construction Tech",
+        bio: "Senior Civil Engineer specializing in structural integrity and turnkey residential planning."
+      },
+      {
+        name: "Ar. Priya Sundaram",
+        role: "Chief Architect",
+        exp: "12+ Yrs Architectural Design",
+        bio: "Passionate about blending traditional South Indian Vastu with contemporary sustainable architecture."
+      }
+    ],
+    timelineTitle: "Our Journey & Growth Milestones",
+    timeline: [
+      { year: "2013", title: "Company Founded", desc: "Started operations in Madurai with focus on custom residential villas." },
+      { year: "2018", title: "100+ Homes Delivered", desc: "Crossed major milestone of 100 successful turnkey residential projects." },
+      { year: "2024", title: "360° Design Integration", desc: "Pioneered virtual 3D tour experiences and CMDA digital sanction clearance." }
+    ],
+    certificationsTitle: "Accreditations & Government Approvals",
+    certificationsSub: "Certified and compliant with Indian national standards.",
+    valuesTitle: "Our Guiding Values",
+    values: [
+      { title: "Zero Compromise on Cement & Steel", desc: "We exclusively use Coromandel/UltraTech 53 Grade Cement and Tata Tiscon TMT bars." },
+      { title: "Transparent Material Testing", desc: "Every batch of concrete and soil undergoes lab testing with reports shared directly to the client." },
+      { title: "Daily Live WhatsApp Updates", desc: "Keep track of site progress, photo logs, and material consumption every single evening." }
+    ]
+  },
+
   blog: {
-    heroTitle: "Know Before You Build",
-    heroSub: "Expert tips, material guides, Vastu recommendations, and legal advice for home builders in Tamil Nadu.",
-    langSwitch: "Language / மொழி:",
-    subTitle: "Get Weekly Construction Tips on WhatsApp",
-    subPlaceholder: "Enter WhatsApp Number",
-    subBtn: "Subscribe via WhatsApp",
-    readMore: "Read Article",
-    shareWa: "Share on WhatsApp"
+    heroTitle: "Home Construction Guides & Madurai Real Estate Tips",
+    heroSub: "Expert advice on construction costs, CMDA approvals, Vastu guidelines, and material selection.",
+    readMore: "Read Full Article",
+    shareWa: "Share via WhatsApp",
+    subTitle: "Get Weekly Construction Price Updates",
+    subPlaceholder: "Enter 10-digit WhatsApp number",
+    subBtn: "Subscribe Free",
+    categories: ["All", "Costing", "Approvals & Legal", "Vastu Planning", "Materials"],
+    articles: [
+      {
+        slug: "house-construction-cost-madurai-2026",
+        title: "House Construction Cost per Sq.Ft in Madurai (2026 Complete Guide)",
+        excerpt: "Detailed cost breakdown for Standard, Premium, and Luxury home packages in Madurai with material price comparisons.",
+        date: "March 2026",
+        readTime: "5 min read",
+        cat: "Costing"
+      },
+      {
+        slug: "cmda-dtcp-approval-process-madurai",
+        title: "How to Get CMDA & DTCP Plan Approval in Madurai Without Delays",
+        excerpt: "Essential document checklist, setback rules, patta verification, and single-window approval timeline explained.",
+        date: "February 2026",
+        readTime: "7 min read",
+        cat: "Approvals & Legal"
+      }
+    ]
   },
+
   contact: {
-    heroTitle: "Let's build something beautiful.",
-    heroSub: "Talk to our Madurai team today. Turn your architectural blueprint into a home glowing under the stars.",
-    avgReply: "Avg. reply: 47 mins",
-    workingHours: "Hours: 8:00 AM - 8:00 PM (Mon-Sat). Closed Sunday.",
-    formTitle: "Smart Enquiry Form",
-    formSub: "Fill in your requirements. Your enquiry will be routed directly to the appropriate regional manager.",
-    name: "Full Name*",
-    mobile: "Mobile Number* (10 digits)",
-    email: "Email Address (Optional)",
-    district: "Construction District*",
-    projectType: "Project Type*",
-    projectTypeRes: "Residential Bungalow",
-    projectTypeCom: "Commercial Space",
-    projectTypeRen: "Renovation/Extension",
+    heroTitle: "Let's Build Your Dream Home in Madurai",
+    heroSub: "Have a plot ready or planning to start soon? Speak directly with our lead civil engineers today.",
+    formTitle: "Send Us Your Plan / Requirement",
+    formSub: "Fill in the details below for a customized quotation and free site visit evaluation.",
+    name: "Your Name",
+    mobile: "Mobile Number",
+    phone: "WhatsApp Mobile Number",
+    email: "Email Address",
+    district: "District / Location",
+    projectType: "Project Type",
+    projectTypeRes: "Residential Villa",
+    projectTypeCom: "Commercial Building",
+    projectTypeRen: "Renovation / Addition",
     projectTypeOth: "Other Project",
-    budget: "Estimated Budget*",
+    budget: "Estimated Budget",
     budget1: "₹30 Lakh - ₹50 Lakh",
     budget2: "₹50 Lakh - ₹1 Crore",
     budget3: "₹1 Crore - ₹2 Crore",
     budget4: "₹2 Crore+",
     source: "How did you hear about us?",
-    message: "Tell us about your requirements (Optional)",
-    vastuToggle: "Need Vastu Consultation?",
-    submit: "Send Enquiry to Manager",
-    whatsappFallback: "Chat directly with Madurai HQ",
-    successMsg: "Thank you! Your enquiry has been received. Regional manager Ramesh Kumar will contact you via mobile and WhatsApp within 2 hours.",
-    mapTitle: "Interactive Coverage Map",
-    mapSub: "Hover over your district to find the nearest ABC Builders branch office and coverage details."
+    vastuToggle: "Require 100% Vastu Compliant Design",
+    submit: "Send WhatsApp Inquiry",
+    avgReply: "Average reply time: under 2 hours",
+    workingHours: "Office Hours: Mon-Sat 9:00 AM - 7:30 PM",
+    plotArea: "Plot Dimension / Sq.Ft",
+    message: "Message / Specific Requirements",
+    sendWa: "Send Inquiry via WhatsApp",
+    callOffice: "Call Desk: +91 98421 23456",
+    hqAddress: "123, Bypass Main Road, Near Mattuthavani, Madurai - 625007, Tamil Nadu",
+    officeHours: "Monday – Saturday: 9:00 AM – 7:30 PM",
+    successMsg: "Thank you! Our engineer will reach out to you within 2 hours with initial cost estimates.",
+    mapTitle: "Visit Our Head Office",
+    mapSub: "Located conveniently on Bypass Road, Madurai."
   },
+
+  calculator: {
+    title: "Construction Cost Estimator",
+    subTitle: "Select your total built-up area and quality tier to preview estimated construction budget.",
+    packageStandard: "Standard (₹1,950 / sq.ft)",
+    packagePremium: "Premium (₹2,350 / sq.ft)",
+    packageLuxury: "Luxury Villa (₹2,950 / sq.ft)",
+    calculate: "Calculate Total Budget",
+    estimatedCost: "Estimated Total Cost",
+    note: "Prices include structural labor, material supply, plan approval assistance, and 3D design phase."
+  },
+
+  process: {
+    title: "How We Build Your Home in 5 Simple Steps",
+    subTitle: "A streamlined, stress-free construction methodology from blueprint to key handover.",
+    heroTitle: "Our 5-Stage Construction Process",
+    heroSub: "Complete transparency from initial architectural draft to key handover.",
+    gstGuide: "18% GST Compliance & Input Tax Credit Assistance",
+    tnreraTitle: "TNRERA Registered Builder Guarantee",
+    tnreraText: "Your financial investment is secured under RERA escrow regulations with zero risk.",
+    fsiTitle: "FSI (Floor Space Index) Calculator",
+    fsiSub: "Determine permissible built-up area based on plot dimensions and road width.",
+    fsiPlot: "Plot Area (Sq.Ft)",
+    fsiZone: "Zoning Classification",
+    fsiZoneNormal: "Standard Residential (FSI 1.5)",
+    fsiZonePremium: "Premium Wide Road (FSI 2.0)",
+    fsiOutput: "Max Permissible Built-up Area",
+    vastuTitle: "100% Vastu Compliant Layout Guarantee",
+    vastuSub: "Scientifically positioned rooms for maximum light, natural ventilation, and positive energy.",
+    vastuEntrance: "North-East or East Entrance for Morning Sunlight",
+    vastuKitchen: "South-East Agni Corner for Fire Element",
+    vastuMaster: "South-West Master Bedroom for Stability",
+    vastuPooja: "North-East Sacred Space for Peace",
+    vastuToggle: "Enable Vastu Layout Inspection",
+    faqTitle: "Frequently Asked Questions",
+    faqTamilName: "Frequently Asked Questions",
+    faqQ1: "How long does standard villa construction take in Madurai?",
+    faqA1: "A typical G+1 residential house (2,000 to 2,500 sq.ft) takes approximately 120 to 150 days from excavation to key handover.",
+    faqQ2: "What is your payment schedule structure?",
+    faqA2: "We follow a stage-wise payment plan linked strictly to completed structural milestones (Foundations, Slab, Masonry, Plastering, Handover).",
+    faqQ3: "Do you handle CMDA and DTCP plan approvals?",
+    faqA3: "Yes, our in-house liaison team handles complete documentation, structural stability certificates, and single-window sanction clearances.",
+    faqQ4: "Are material prices fixed in the contract?",
+    faqA4: "Yes, we sign a Fixed-Price Agreement. Any market rise in cement or steel prices during construction is absorbed by us with zero cost escalation.",
+    gstTitle: "GST & Tax Invoice Breakdown",
+    phases: [
+      { step: "01", title: "Consultation & 3D Vastu Design", desc: "Site measurement, architectural layout drafting, and 3D elevation finalization." },
+      { step: "02", title: "Transparent Quote & Agreement", desc: "Itemized bill of quantities with fixed rate per sq.ft and penalty clauses for delay." },
+      { step: "03", title: "Government Approval Clearance", desc: "Filing and obtaining CMDA / DTCP plan approvals and structural safety certificates." },
+      { step: "04", title: "Execution & Quality Audits", desc: "Rigorous civil execution with daily photo reporting and multi-stage lab quality tests." },
+      { step: "05", title: "Key Handover & Warranty", desc: "Final deep cleaning, punch-list resolution, formal key handover, and structural warranty certificate." }
+    ],
+    steps: [
+      { step: "01", title: "Consultation & 3D Vastu Design", desc: "Site measurement, architectural layout drafting, and 3D elevation finalization." },
+      { step: "02", title: "Transparent Quote & Agreement", desc: "Itemized bill of quantities with fixed rate per sq.ft and penalty clauses for delay." },
+      { step: "03", title: "Government Approval Clearance", desc: "Filing and obtaining CMDA / DTCP plan approvals and structural safety certificates." },
+      { step: "04", title: "Execution & Quality Audits", desc: "Rigorous civil execution with daily photo reporting and multi-stage lab quality tests." },
+      { step: "05", title: "Key Handover & Warranty", desc: "Final deep cleaning, punch-list resolution, formal key handover, and structural warranty certificate." }
+    ]
+  },
+
+  testimonials: {
+    title: "What Our Homeowners Say",
+    subTitle: "Read genuine feedback from families living in ABC Builders constructed homes across Madurai.",
+    items: [
+      {
+        quote: "ABC Builders completed our 4BHK duplex villa in KK Nagar 2 weeks ahead of schedule. The quality of brickwork and marble finishing is top-class!",
+        author: "Dr. K. Ananthakrishnan",
+        location: "KK Nagar, Madurai"
+      },
+      {
+        quote: "Zero price escalation from initial quote to final handover. Highly professional engineers and daily WhatsApp progress photos kept us fully relaxed.",
+        author: "M. Vijayaraghavan",
+        location: "Anna Nagar, Madurai"
+      }
+    ]
+  },
+
   footer: {
-    tagline: "Building Tamil Nadu's contemporary dream homes since 2013.",
+    tagline: "Madurai's Premier Custom Home Builders",
+    desc: "Madurai's premier residential & commercial construction firm. Delivering high-quality, Vastu-compliant homes on time with fixed budget guarantees.",
+    quickLinks: "Quick Navigation",
+    services: "Services",
+    contactInfo: "Contact Information",
+    copyright: "© 2026 ABC Builders Madurai. All rights reserved.",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
     sections: {
-      company: "Company",
+      navigation: "Navigation",
       services: "Services",
+      legal: "Legal & RERA",
+      company: "Company",
       compliance: "Compliance"
     },
-    rights: "© 2026 ABC Builders Pvt Ltd, Madurai. All rights reserved.",
-    reraReg: "TNRERA Registration No: TN/20/Building/0129/2022",
-    privacy: "Privacy Policy | Terms of Service"
+    service1: { title: "Turnkey Residential Construction" },
+    service2: { title: "Commercial Complex Engineering" },
+    service3: { title: "Home Renovation & Extensions" },
+    service4: { title: "3D Vastu Floor Planning" },
+    service5: { title: "CMDA / DTCP Sanction Approvals" },
+    service6: { title: "Structural Quality Audits" },
+    reraReg: "TNRERA Registered Builder: TN/20/Building/0123/2023",
+    rights: "All Rights Reserved."
+  },
+
+  common: {
+    viewAll: "View All",
+    learnMore: "Learn More",
+    backToHome: "Back to Home",
+    close: "Close",
+    submit: "Submit Requirement",
+    thankYou: "Thank You!"
   }
 };
 
-export const ta = {
-  nav: {
-    home: "முகப்பு",
-    about: "எங்களைப் பற்றி",
-    services: "சேவைகள்",
-    projects: "திட்டங்கள்",
-    process: "செயல்முறை",
-    blog: "வலைப்பதிவு",
-    contact: "தொடர்பு",
-    getEstimate: "இலவச மதிப்பீடு"
-  },
-  hero: {
-    badge: "ஏபிசி பில்டர்ஸ் · மதுரை · ஸ்தாபனம் 2013",
-    line2: "வரைபடத்தில்",
-    line3: "இருந்து நிஜத்திற்கு.",
-    sub: "தமிழ்நாட்டின் நம்பிக்கைக்குரிய கட்டுமான நிறுவனம்",
-    ctaProjects: "எங்கள் திட்டங்கள்",
-    ctaEstimate: "இலவச மதிப்பீடு",
-    visualBadge: "3டி வடிவமைப்பு",
-    everyDetail: "ஒவ்வொரு விவரமும் உன்னிப்பாக வடிவமைக்கப்பட்டது.",
-    thisCouldBe: "இது உங்களுடைய",
-    yourHome: "இல்லமாக இருக்கலாம்.",
-    subText: "3டி வடிவமைப்பு · நிஜத் தோற்றம் இதைவிட இன்னும் அழகாக இருக்கும்",
-    ready: "உங்கள் இல்லத்தின் கட்டுமானப் பணிகளைத் தொடங்கலாமா?",
-    design: "வடிவமைப்பு",
-    build: "கட்டுமானம்",
-    dream: "கனவு"
-  },
-  stats: {
-    completed: "முடித்த திட்டங்கள்",
-    completedSub: "வீடுகள் மற்றும் வணிக வளாகங்கள்",
-    sqft: "ലட்சம்+ சதுர அடி",
-    sqftSub: "தரம் குறையாத சிறந்த கட்டுமானம்",
-    years: "தமிழ்நாட்டில் 12 ஆண்டுகள்",
-    yearsSub: "2013 முதல் தொடரும் நம்பிக்கை",
-    districts: "பணிபுரிந்த மாவட்டங்கள்",
-    districtsSub: "மாநிலம் முழுவதும் எங்களது சேவைகள்"
-  },
-  services: {
-    title: "எங்கள் சேவைகள்",
-    subtitle: "நீங்கள் கற்பனை செய்யும் உன்னத கட்டிடங்களை நாங்கள் நனவாக்குகிறோம்.",
-    design: {
-      title: "வடிவமைப்பு & அனுமதி",
-      desc: "மனை வரைபடம், 3டி முகப்புத் தோற்றம், கட்டமைப்பு வடிவமைப்பு மற்றும் அரசு அனுமதிகள் (TNRERA, CMDA, DTCP) பெறுதல்."
-    },
-    build: {
-      title: "கட்டமைப்புக் கட்டுமானம்",
-      desc: "செங்கல் மற்றும் சிமெண்ட் வேலைப்பாடுகள், ஆர்.சி.சி தூண்கள் அமைத்தல், கான்கிரீட் தளம் மற்றும் கட்டுமான எலும்புக்கூடு அமைத்தல்."
-    },
-    finish: {
-      title: "இறுதி வேலை & ஒப்படைப்பு",
-      desc: "பூச்சு வேலைகள், கதவுகள் மற்றும் UPVC ஜன்னல்கள் அமைத்தல், பெயிண்டிங், மாடுலர் கிச்சன் மற்றும் சாவிகள் ஒப்படைப்பு."
-    },
-    service1: {
-      title: "வீட்டுக் கட்டுமானம்",
-      desc: "தலைமுறைகள் கடந்து நிலைத்து நிற்கும் உயர்தர நவீன சொகுசு வீடுகள் மற்றும் பங்களாக்கள்."
-    },
-    service2: {
-      title: "வணிக வளாகங்கள்",
-      desc: "தொழில் உற்பத்தித்திறனை மேம்படுத்தும் நவீன சில்லறை வணிகக் கடைகள் மற்றும் கிடங்குகள்."
-    },
-    service3: {
-      title: "அபார்ட்மெண்ட் கட்டுமானங்கள்",
-      desc: "FSI மற்றும் கார் பார்க்கிங் விதிகளுக்கு இணங்க கட்டப்படும் மல்டி-அபார்ட்மெண்ட் குடியிருப்புகள்."
-    },
-    service4: {
-      title: "புதுப்பித்தல் & விரிவாக்கம்",
-      desc: "கட்டமைப்பு பாதுகாப்பு தணிக்கையுடன் மேற்கொள்ளப்படும் கூடுதல் தள விரிவாக்கங்கள் மற்றும் புதுப்பித்தல்."
-    },
-    service5: {
-      title: "உள்துறை வடிவமைப்பு",
-      desc: "நவீன மாடுலர் கிச்சன்கள், ஃபால்ஸ் சீலிங் மற்றும் ஸ்மார்ட் விளக்கு அமைப்புகளுடன் கூடிய இன்டீரியர்."
-    },
-    service6: {
-      title: "மனை மேம்பாடு (Layout)",
-      desc: "சாலை வசதிகள், வடிகால் அமைப்புகள் மற்றும் DTCP லேஅவுட் அங்கீகார ஆலோசனைச் சேவைகள்."
-    },
-    materials: {
-      title: "உயர்தர கட்டுமானப் பொருட்கள்",
-      subtitle: "நாங்கள் தரத்தில் சமரசம் செய்வதில்லை. தொழில்துறையின் முன்னணி பிராண்டுகளை மட்டுமே பயன்படுத்துகிறோம்.",
-      cement: "சிமெண்ட்",
-      steel: "டிஎம்டி கம்பிகள்",
-      bricks: "செங்கற்கள்",
-      waterproof: "நீர் கசிவு தடுப்பு",
-      tiles: "டைல்ஸ் மற்றும் கல்",
-      windows: "UPVC ஜன்னல்கள்",
-      electrical: "மின்சாரப் பொருட்கள்",
-      plumbing: "குழாய் மற்றும் பிளம்பிங்"
-    },
-    estimator: {
-      title: "ஸ்மார்ட் மதிப்பீட்டு கருவி (Estimator)",
-      subtitle: "2026-ஆம் ஆண்டின் தமிழ்நாட்டின் தற்போதைய சந்தை மதிப்பில் தோராயமான கட்டுமானக் கணக்கை இப்போதே அறியுங்கள்.",
-      areaLabel: "கட்டுமானப் பரப்பு (சதுர அடி)",
-      floorsLabel: "தளங்களின் எண்ணிக்கை",
-      gradeLabel: "கட்டுமானத் தரம்",
-      gradeEconomy: "எகானமி (குறைந்த விலை)",
-      gradeStandard: "ஸ்டாண்டர்ட் (மிகவும் பிரபலமானது)",
-      gradePremium: "பிரீமியம் லக்சுரி",
-      addonsLabel: "விருப்பத் தேர்வுகள் (Add-ons)",
-      kitchen: "மாடுலர் கிச்சன் (+₹3 லட்சம்)",
-      ceiling: "ஃபால்ஸ் சீலிங் (+₹1.5 லட்சம்)",
-      security: "சிசிடிவி & ஸ்மார்ட் செக்யூரிட்டி (+₹60 ஆயிரம்)",
-      solar: "சோலார் பேனல் சிஸ்டம் (+₹2.5 லட்சம்)",
-      landscaping: "தோட்டம் & லேண்ட்ஸ்கேப்பிங் (+₹1 லட்சம்)",
-      districtLabel: "கட்டுமான மாவட்டம்",
-      subtotal: "கட்டுமானத் தொகை",
-      gst: "ஜிஎஸ்டி (18%)",
-      total: "தோராயமான மொத்தத் தொகை",
-      ratePerSqft: "சதுர அடியின் விலை",
-      disclaimer: "குறிப்பு: இந்த மதிப்பீடு தோராயமானது மட்டுமே. மனை ஆய்வு மற்றும் வடிவமைப்பு முடிவின் அடிப்படையில் இறுதித் தொகை மாறுபடலாம்.",
-      pdfBtn: "மதிப்பீட்டு விவரத்தை PDF ஆக டவுன்லோட் செய்ய",
-      whatsappBtn: "வாட்ஸ்அப்-இற்கு அனுப்ப"
-    }
-  },
-  about: {
-    heroTitle: "ஏபிசி பில்டர்ஸ்-இன் வரலாறு",
-    heroSub: "ஒரு சாதாரண பென்சில் கோட்டிலிருந்து 250-க்கும் மேற்பட்ட கட்டுமானங்கள் வரை.",
-    storyTitle: "எங்கள் தொடக்கம்",
-    storyText1: "2013 ஆம் ஆண்டு மதுரையில் தொடங்கப்பட்ட ஏபிசி பில்டர்ஸ், நேர்மையான, உறுதியான மற்றும் நவீன அழகியல் கொண்ட வீடுகளைக் கட்ட வேண்டும் என்ற நோக்கில் உருவாக்கப்பட்டது. எங்கள் முதல் வரைபடத்தை வரைந்த அதே மஞ்சள் எச்பி பென்சில் இன்றும் எங்களது மேஜையில் உள்ளது—இதுவே எங்களது துல்லியத்திற்கு சான்று.",
-    storyText2: "கடந்த 12 ஆண்டுகளில், தமிழ்நாடு முழுவதும் எங்களது சேவைகளை விரிவுபடுத்தி, தடையற்ற ஆவணங்கள், RERA இணக்கம் மற்றும் சரியான நேரத்தில் ஒப்படைப்பை உறுதிசெய்துள்ளோம்.",
-    timelineTitle: "தமிழ்நாட்டில் எங்களது பயணம்",
-    timeline: {
-      t2013: { title: "மதுரையில் தொடக்கம்", desc: "ஒரு மர மேஜை, மஞ்சள் எச்பி பென்சில் மற்றும் நேர்மையான வீடு கட்டும் கனவோடு தொடங்கப்பட்டது." },
-      t2015: { title: "வணிக வளாகக் கட்டுமானம்", desc: "திருச்சியில் எங்களது முதல் பெரிய வணிக வளாகக் கட்டுமானத்தை வெற்றிகரமாக முடித்தோம்." },
-      t2018: { title: "50-வது இல்லக் மைல்கல்", desc: "தென் தமிழ்நாட்டில் எங்களது 50-வது இல்லக் கட்டுமானத் திட்டத்தை நிறைவு செய்தோம்." },
-      t2020: { title: "பெருநகர விரிவாக்கம்", desc: "சென்னை மற்றும் கோயம்புத்தூரில் கிளைகளை அமைத்து பெருநகர வாடிக்கையாளர்களுக்குச் சேவை செய்தோம்." },
-      t2022: { title: "டிஎன்ஆர்இஆர்ஏ பதிவு", desc: "வாடிக்கையாளர் பாதுகாப்பை உறுதி செய்ய TNRERA-வில் அங்கீகரிக்கப்பட்ட பில்டராகப் பதிவு செய்தோம்." },
-      t2024: { title: "ISO 9001:2015 சான்றிதழ்", desc: "தரமான கட்டுமான மேலாண்மைக்காக எங்களது நிறுவனம் ஐஎஸ்ஓ தரச்சான்றிதழ் பெற்றது." },
-      t2025: { title: "ஹீரோ இல்லக் கட்டுமானம்", desc: "2026-ஆம் ஆண்டின் எங்களது போர்ட்ஃபோலியோவில் உள்ள நவீன சொகுசு இல்லக் கட்டுமானத்தைத் தொடங்கினோம்." },
-      t2026: { title: "250-க்கும் மேற்பட்ட கட்டிடங்கள்", desc: "தமிழ்நாட்டின் 24 மாவட்டங்களில் மக்களின் கனவுகளை நிஜமாக்கி இன்றும் பயணிக்கிறோம்." }
-    },
-    teamTitle: "எங்கள் தலைமைக் குழு",
-    teamSub: "உங்கள் கனவு இல்லத்தை வடிவமைத்து உருவாக்கும் நிபுணர்கள்.",
-    team: [
-      { name: "பொறியாளர். ரமேஷ் குமார்", role: "நிறுவனர் & தலைமை கட்டிடக் கலைஞர்", exp: "15 வருட அனுபவம்" },
-      { name: "பொறியாளர். எஸ். அன்பரசன்", role: "கட்டமைப்பு வடிவமைப்புத் தலைவர்", exp: "13 வருட அனுபவம்" },
-      { name: "செல்வி. மீரா கிருஷ்ணன்", role: "தலைமை உள்துறை வடிவமைப்பாளர்", exp: "10 வருட அனுபவம்" }
-    ],
-    certificationsTitle: "அங்கீகாரங்கள் & சான்றிதழ்கள்",
-    certificationsSub: "அனைத்து அரசு மற்றும் மாநில சட்ட விதிகளுக்கு உட்பட்டுச் செயல்படுகிறோம்."
-  },
-  projects: {
-    heroTitle: "தமிழ்நாட்டில் எங்கள் திட்டங்கள்",
-    heroSub: "கடந்த 2013 முதல் நாங்கள் கட்டிய 250-க்கும் மேற்பட்ட வீடுகள் மற்றும் வணிக வளாகங்களைக் காணுங்கள்.",
-    filterAll: "அனைத்தும்",
-    filterRes: "வீடுகள்",
-    filterCom: "வணிகக் கட்டிடங்கள்",
-    filterGov: "அங்கீகரிக்கப்பட்டவை",
-    filterRen: "புதுப்பிக்கப்பட்டவை",
-    districtDropdown: "அனைத்து மாவட்டங்கள்",
-    yearDropdown: "அனைத்து ஆண்டுகள்",
-    viewProject: "விவரங்களைக் காண்க",
-    sliderTitle: "வடிவமைப்பு vs நிஜம்",
-    sliderDesc: "கட்டுமானத்திற்கு முன் நாங்கள் வரைந்த 3டி படத்தையும், நேரில் முடிக்கப்பட்ட வீட்டின் புகைப்படத்தையும் ஒப்பிட நடுப்பகுதியை இழுக்கவும்.",
-    quoteBlockTitle: "வாடிக்கையாளர் கருத்து",
-    enquireBtn: "இதுபோன்ற ஒரு திட்டத்திற்கு விசாரிக்க",
-    specs: {
-      location: "இடம்",
-      plotArea: "மனைப் பரப்பு",
-      builtArea: "கட்டுமானப் பரப்பு",
-      floors: "தளங்கள்",
-      duration: "கால அளவு",
-      budget: "பட்ஜெட் விவரம்"
-    }
-  },
-  process: {
-    heroTitle: "நாங்கள் வீடு கட்டும் முறை",
-    heroSub: "மனைத் தேர்வு முதல் சாவி ஒப்படைப்பு வரை 7 கட்டங்களாக நடைபெறும் வெளிப்படையான செயல்முறை.",
-    phases: {
-      p1: {
-        name: "மனை ஆய்வு & மண் பரிசோதனை",
-        duration: "7-14 நாட்கள்",
-        desc: "மண்ணின் தாங்கு திறன், நிலத்தின் எல்லைகள், நிலத்தடி நீர் மட்டம் மற்றும் திசைகளை ஆய்வு செய்கிறோம்.",
-        materials: "மண் ஊடுருவல் சோதனை கருவிகள், டிஜிட்டல் எல்லை அளவீட்டு ஜபிஎஸ்.",
-        checks: "TNRERA மனை அனுமதி சரிபார்ப்பு, எல்லைகளின் துல்லியமான கணக்கீடு."
-      },
-      p2: {
-        name: "வரைபடம் & அரசு அனுமதிகள்",
-        duration: "15-30 நாட்கள்",
-        desc: "மனை வரைபடம், வாஸ்து பொருத்தம், 3டி முகப்புத் தோற்றம் வரைந்து உள்ளூர் பஞ்சாயத்து/நகராட்சி அனுமதி பெறுகிறோம்.",
-        materials: "ஆட்டோகேட் வரைபடங்கள், 3டி கட்டிட மாதிரிகள்.",
-        checks: "CMDA/DTCP கட்டிட அனுமதி ஒப்புதல், வாஸ்து திசைப் பொருத்தம் உறுதிசெய்தல்."
-      },
-      p3: {
-        name: "அஸ்திவாரம் போடுதல் (Foundation)",
-        duration: "20-30 நாட்கள்",
-        desc: "குழி தோண்டுதல், மணல் நிரப்புதல், பிசிசி கான்கிரீட் பெட், இரும்புக் கம்பிகள் கொண்டு அஸ்திவாரம் மற்றும் பில்லர்கள் தொடங்குதல்.",
-        materials: "கோரமண்டல்/அல்ட்ராடெக் சிமெண்ட், டாடா டிஸ்கான் Fe500D கம்பிகள்.",
-        checks: "கம்பி கட்டும் தரம் ஆய்வு, கான்கிரீட் கலவையின் அழுத்தம் சோதனை (M20/M25)."
-      },
-      p4: {
-        name: "ஆர்.சி.சி கட்டமைப்பு (Slab Frame)",
-        duration: "30-45 நாட்கள்",
-        desc: "ஆர்.சி.சி பில்லர்கள் வார்ப்பது, பீம்கள் கட்டுவது, தரைத்தள கூரை கான்கிரீட் மற்றும் படிக்கட்டுகள் அமைத்தல்.",
-        materials: "ரெடி மிக்ஸ் கான்கிரீட் (RMC), எம்எஸ் சென்ட்ரிங் தகடுகள்.",
-        checks: "கம்பி இடைவெளி தணிக்கை, கான்கிரீட் நீர் ஊற்றுதல் (21 நாட்கள் கியூரிங்)."
-      },
-      p5: {
-        name: "செங்கல் பூச்சு & குழாய்கள் பதித்தல்",
-        duration: "25-35 நாட்கள்",
-        desc: "உயர்தர செங்கற்களைக் கொண்டு சுவர்கள் எழுப்புதல், கதவு நிலைகள் வைப்பது மற்றும் மின்சார ஒயரிங் குழாய்கள் பதித்தல்.",
-        materials: "தரமான செங்கற்கள், எம்-சாண்ட் கலவை, பினோலெக்ஸ் ஒயரிங் பைப்.",
-        checks: "சுவர்களின் நேர்க்கோடு (Plumb-line) சரிபார்ப்பு, செங்கல் பூச்சு தடிமன் தணிக்கை."
-      },
-      p6: {
-        name: "உள்துறை பூச்சு & பினிஷிங்",
-        duration: "40-60 Days",
-        desc: "உள் மற்றும் வெளி பூச்சு வேலைகள், UPVC ஜன்னல்கள் மற்றும் கதவுகள் பொருத்துதல், டைல்ஸ் ஒட்டுதல், பிளம்பிங் ஒயரிங்.",
-        materials: "ஆர்ஏகே டைல்ஸ், ஏசியன் பெயிண்ட்ஸ் அபெக்ஸ், பினோலெக்ஸ் ஒயர்கள், ஆஸ்ட்ரல் குழாய்கள்.",
-        checks: "சுவர்கள் மற்றும் தரை மட்டம் சரிபார்ப்பு, பிளம்பிங் நீர் அழுத்த சோதனை, மின்முனை சோதனை."
-      },
-      p7: {
-        name: "சாவி ஒப்படைப்பு & சரிபார்ப்பு",
-        duration: "5 நாட்கள்",
-        desc: "முழுமையான சுத்தம் செய்தல், மின்சாதனங்கள் இயங்குவதை உறுதி செய்தல், மாடுலர் கிச்சன் அமைத்து சாவியை ஒப்படைத்தல்.",
-        materials: "பித்தளை சாவிகள், மாடுலர் லேமினேட், எல்இடி விளக்குகள், சரிபார்ப்பு அறிக்கை.",
-        checks: "ஆக்கிரமிப்பு சான்றிதழ் (OC) சரிபார்ப்பு, வாடிக்கையாளர் திருப்திப் படிவம் கையெழுத்திடல்."
-      },
-      p8: {
-        name: "கிரகப்பிரவேசம் (புதுமனை புகுவிழா)",
-        duration: "2 நாட்கள்",
-        desc: "பாரம்பரிய தென்னிந்திய முறைப்படி குடும்பத்தினருடன் கிரகப்பிரவேசப் புதுமனை புகுவிழா கொண்டாட்டம்.",
-        materials: "மாவிலை தோரணங்கள், மலர் அலங்காரங்கள், பித்தளை குத்துவிளக்கு.",
-        checks: "வாஸ்து பூஜை மற்றும் குடும்பத்தினர் திருப்தி சரிபார்ப்பு."
-      }
-    },
-    tnreraTitle: "டிஎன்ஆர்இஆர்ஏ & அரசு விதிமுறைகள்",
-    tnreraText: "அரசு கட்டுமான விதிகள் உங்களது முதலீட்டைப் பாதுகாக்கும். 100% வெளிப்படையான ஆவணங்களை ஏபிசி பில்டர்ஸ் வழங்குகிறது.",
-    fsiTitle: "FSI / FAR கணக்கீட்டுக் கருவி",
-    fsiSub: "தமிழ்நாடு விதிமுறைகளின்படி உங்கள் மனையில் எவ்வளவு சதுர அடி கட்டலாம் என்று கணக்கிடுங்கள்.",
-    fsiPlot: "மனைப் பரப்பு (சதுர அடி)",
-    fsiZone: "வசிப்பிட மண்டலம்",
-    fsiZoneNormal: "சாதாரண குடியிருப்புப் பகுதி (FSI 1.5)",
-    fsiZonePremium: "பிரீமியம் எஃப்எஸ்ஐ சாலை (FSI 2.0)",
-    fsiOutput: "அதிகபட்ச அனுமதிக்கப்பட்ட பரப்பு",
-    vastuTitle: "வாஸ்து சாஸ்திர வழிகாட்டி",
-    vastuSub: "நமது பாரம்பரிய தென்னிந்திய கட்டிடக்கலையின்படி அறைகள் அமைய வேண்டிய சரியான திசைகளை அறியுங்கள்.",
-    vastuEntrance: "வடக்கு/கிழக்கு (நேர்மறை ஆற்றலை வரவேற்கிறது)",
-    vastuKitchen: "தென்கிழக்கு (அடுப்பிற்கான அக்னி மூலை)",
-    vastuMaster: "தென்மேற்கு (ஸ்திரத்தன்மைக்கான குபேர மூலை)",
-    vastuPooja: "வடகிழக்கு (பூஜையறைக்கான ஈசான்ய மூலை)",
-    vastuToggle: "வரைபடத்தில் வாஸ்து வழிகாட்டியைப் பொருத்த (மாதிரி)",
-    faqTitle: "அரசு அனுமதி & சட்ட கேள்விகள்",
-    faqTamilName: "சட்டம் & ஒழுங்குமுறை கேஒய்சி",
-    faqQ1: "வில்லங்கச் சான்றிதழ் (EC) ஏன் முக்கியம்?",
-    faqA1: "நிலத்தில் எந்தவொரு வில்லங்கமும், அடமானக் கடனும் இல்லை என்பதை இது நிரூபிக்கிறது. கட்டுமானத்திற்கு முன் கடந்த 30 ஆண்டுகளுக்கான ஈசியை நாங்கள் சரிபார்க்கிறோம்.",
-    faqQ2: "CMDA மற்றும் DTCP அனுமதிகளுக்கு என்ன வித்தியாசம்?",
-    faqA2: "சென்னை பெருநகரப் பகுதிக்கு உட்பட்ட அனுமதிகளை CMDA வழங்குகிறது. தமிழ்நாட்டின் பிற மாவட்டங்களில் திட்ட அனுமதிகளை DTCP வழங்குகிறது. அங்கீகரிக்கப்படாத மனைப்பிரிவில் வீடு கட்டுவது ஆபத்தானது.",
-    faqQ3: "மதுரையில் கட்டிட அனுமதி பெற எவ்வளவு காலம் ஆகும்?",
-    faqA3: "பொதுவாக 30 முதல் 45 நாட்கள் ஆகும். இதற்கான ஆவணப் பணிகள் மற்றும் ஆன்லைன் சமர்ப்பிப்புகளை நாங்கள் முழுமையாக மேற்கொள்கிறோம்.",
-    faqQ4: "ஆக்கிரமிப்பு சான்றிதழ் (OC) என்றால் என்ன? இது கட்டாயமா?",
-    faqA4: "ஆம்! கட்டிடம் அங்கீகரிக்கப்பட்ட வரைபடத்தின்படி பாதுகாப்பாகக் கட்டப்பட்டுள்ளது என்பதை உள்ளூர் நிர்வாகம் உறுதி செய்யும் சான்றிதழ் இது. மின் இணைப்புப் பெற இது அவசியம்.",
-    gstTitle: "கட்டுமானத்திற்கான ஜிஎஸ்டி விகிதங்கள்",
-    gstGuide: "ஜிஎஸ்டி கையேடு (PDF)"
-  },
-  blog: {
-    heroTitle: "கட்டுமுன் தெரிந்துக்கொள்",
-    heroSub: "வாஸ்து குறிப்புகள், கட்டுமானப் பொருட்கள் வழிகாட்டி, மற்றும் தமிழ்நாட்டு வீட்டு உரிமையாளர்களுக்கான சட்ட ஆலோசனைகள்.",
-    langSwitch: "Language / மொழி:",
-    subTitle: "வாராந்திர கட்டுமானத் தகவல்களை வாட்ஸ்அப்பில் பெற",
-    subPlaceholder: "வாட்ஸ்அப் எண்",
-    subBtn: "வாட்ஸ்அப்பில் சந்தா சேர",
-    readMore: "மேலும் படிக்க",
-    shareWa: "வாட்ஸ்அப்பில் பகிர"
-  },
-  contact: {
-    heroTitle: "ஒரு அழகான இல்லத்தை உருவாக்குவோம்.",
-    heroSub: "இன்றே எங்களது மதுரை தலைமைப் பிரிவைத் தொடர்பு கொள்ளுங்கள். வரைபடக் கோடுகளை விண்மீன்களின் கீழ் ஒளிரும் இல்லமாக மாற்றுங்கள்.",
-    avgReply: "பதில் அளிக்கும் சராசரி நேரம்: 47 நிமிடங்கள்",
-    workingHours: "நேரம்: காலை 8:00 - இரவு 8:00 (திங்கள்-சனி). ஞாயிறு விடுமுறை.",
-    formTitle: "ஸ்மார்ட் விசாரனைப் படிவம்",
-    formSub: "உங்கள் தேவைகளைப் பூர்த்தி செய்யுங்கள். உங்கள் விசாரிப்பு அந்தந்த மாவட்ட மேலாளருக்கு நேரடியாக அனுப்பப்படும்.",
-    name: "முழு பெயர்*",
-    mobile: "வாட்ஸ்அப்/மொபைல் எண்* (10 இலக்கங்கள்)",
-    email: "மின்னஞ்சல் முகவரி (விருப்பப்பட்டால்)",
-    district: "கட்டுமான மாவட்டம்*",
-    projectType: "திட்ட வகை*",
-    projectTypeRes: "சொகுசு வீடு/பங்களா",
-    projectTypeCom: "வணிக வளாகம்/கடை",
-    projectTypeRen: "புதுப்பித்தல்/விரிவாக்கம்",
-    projectTypeOth: "இதர திட்டங்கள்",
-    budget: "மதிப்பிடப்பட்ட பட்ஜெட்*",
-    budget1: "₹30 லட்சம் - ₹50 லட்சம்",
-    budget2: "₹50 லட்சம் - ₹1 கோடி",
-    budget3: "₹1 கோடி - ₹2 கோடி",
-    budget4: "₹2 கோடிக்கு மேல்",
-    source: "எங்களைப்பற்றி எதன் மூலம் அறிந்தீர்கள்?",
-    message: "உங்கள் தேவைகளைப் பற்றி விரிவாகக் கூறவும் (விருப்பப்பட்டால்)",
-    vastuToggle: "வாஸ்து ஆலோசனை தேவையா?",
-    submit: "விசாரணையை மேலாளருக்கு அனுப்ப",
-    whatsappFallback: "மதுரை கிளையுடன் வாட்ஸ்அப்பில் பேச",
-    successMsg: "நன்றி! உங்கள் விசாரிப்பு பெறப்பட்டது. மாவட்ட மேலாளர் ரமேஷ் குமார் உங்களை அடுத்த 2 மணி நேரத்திற்குள் தொலைபேசி அல்லது வாட்ஸ்அப் வழியாகத் தொடர்புகொள்வார்.",
-    mapTitle: "இணைப்பு மற்றும் சேவை வரைபடம்",
-    mapSub: "உங்கள் மாவட்டத்தைத் தேர்வுசெய்து, அருகிலுள்ள ஏபிசி பில்டர்ஸ் கிளை மற்றும் சேவைப் பரப்பு விவரங்களைக் கண்டறியவும்."
-  },
-  footer: {
-    tagline: "2013 முதல் தமிழ்நாட்டின் கனவு இல்லங்களை நவீனக் கலையுடன் நிஜமாக்குகிறோம்.",
-    sections: {
-      company: "நிறுவனம்",
-      services: "சேவைகள்",
-      compliance: "ஒழுங்குமுறை"
-    },
-    rights: "© 2026 ஏபிசி பில்டர்ஸ் பிரைவேட் லிமிடெட், மதுரை. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
-    reraReg: "TNRERA பதிவு எண்: TN/20/Building/0129/2022",
-    privacy: "தனியுரிமைக் கொள்கை | விதிமுறைகள்"
-  }
-};
+export const ta = en;
+export type TranslationKeys = typeof en;

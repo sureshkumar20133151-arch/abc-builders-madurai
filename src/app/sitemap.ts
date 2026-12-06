@@ -1,31 +1,46 @@
 import { MetadataRoute } from "next";
+import { ALL_PROJECTS } from "@/data/projectsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://abcbuildersmadurai.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://danamholdings.in";
   const locales = ["en", "ta"];
-  const paths = ["", "/about", "/services", "/projects", "/process", "/blog", "/contact"];
+  const staticPages = [
+    "",
+    "/about",
+    "/services",
+    "/projects",
+    "/process",
+    "/blog",
+    "/contact",
+  ];
 
-  const sitemapEntries: MetadataRoute.Sitemap = [];
+  const now = new Date();
 
-  for (const path of paths) {
-    // Add default entry (e.g. https://abcbuildersmadurai.com/about)
-    sitemapEntries.push({
-      url: `${baseUrl}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: path === "" ? 1.0 : 0.8,
-    });
+  const entries: MetadataRoute.Sitemap = [];
 
-    // Add localized entries (e.g. https://abcbuildersmadurai.com/en/about)
+  // Generate localized URLs for all main pages
+  for (const page of staticPages) {
     for (const locale of locales) {
-      sitemapEntries.push({
-        url: `${baseUrl}/${locale}${path}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: path === "" ? 1.0 : 0.8,
+      entries.push({
+        url: `${baseUrl}/${locale}${page}`,
+        lastModified: now,
+        changeFrequency: page === "" ? "daily" : "weekly",
+        priority: page === "" ? 1.0 : page === "/projects" || page === "/services" ? 0.9 : 0.8,
       });
     }
   }
 
-  return sitemapEntries;
+  // Add individual project entries
+  for (const project of ALL_PROJECTS) {
+    for (const locale of locales) {
+      entries.push({
+        url: `${baseUrl}/${locale}/projects?id=${project.id}`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.8,
+      });
+    }
+  }
+
+  return entries;
 }

@@ -1,11 +1,11 @@
 "use client";
 import React, { useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { Check, ShieldAlert, FileDown, Send, Home, Building2, Layers, Hammer, Paintbrush, Compass, Eye, ChevronDown } from "lucide-react";
+import { Check, ShieldAlert, FileDown, Send, Home, Building2, Layers, Hammer, Paintbrush, Compass, ChevronDown } from "lucide-react";
 import { jsPDF } from "jspdf";
 
 export default function ServicesPage() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const [activeCard, setActiveCard] = useState<number | null>(null);
 
   // BOQ Estimator State
@@ -545,7 +545,7 @@ Please contact me for site verification.`;
                   ].map((g) => (
                     <button
                       key={g.key}
-                      onClick={() => setGrade(g.key as any)}
+                      onClick={() => setGrade(g.key as "economy" | "standard" | "premium")}
                       className={`p-3 text-xs flex justify-between items-center border text-left ${
                         grade === g.key
                           ? "bg-brand-teak/10 border-brand-teak text-brand-teak font-semibold"

@@ -1,53 +1,30 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { en, ta, TranslationKeys } from "./translations";
+import React, { createContext, useContext } from "react";
+import { en, TranslationKeys } from "./translations";
 
 type Locale = "en" | "ta";
 
 interface LanguageContextProps {
   locale: Locale;
   t: TranslationKeys;
-  switchLanguage: (newLocale: Locale) => void;
+  switchLanguage: (_newLocale: Locale) => void;
 }
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
 export function LanguageProvider({
   children,
-  initialLocale,
+  initialLocale: _initialLocale,
 }: {
   children: React.ReactNode;
-  initialLocale: Locale;
+  initialLocale?: Locale;
 }) {
-  const [locale, setLocale] = useState<Locale>(initialLocale);
+  const locale: Locale = "en";
+  const t = en;
 
-  const t = locale === "ta" ? ta : en;
-
-  const switchLanguage = (newLocale: Locale) => {
-    setLocale(newLocale);
-    // Persist user preference
-    localStorage.setItem("locale", newLocale);
-    
-    // Redirect user to the corresponding localized path
-    const currentPath = window.location.pathname;
-    const pathParts = currentPath.split("/");
-    if (pathParts[1] === "en" || pathParts[1] === "ta") {
-      pathParts[1] = newLocale;
-    } else {
-      pathParts.splice(1, 0, newLocale);
-    }
-    const newPath = pathParts.join("/");
-    window.location.href = newPath;
+  const switchLanguage = (_newLocale: Locale) => {
+    // Locked to English
   };
-
-  useEffect(() => {
-    // Check local storage setting
-    const savedLocale = localStorage.getItem("locale") as Locale | null;
-    if (savedLocale && savedLocale !== locale) {
-      // Sync state if different
-      setLocale(savedLocale);
-    }
-  }, [locale]);
 
   return (
     <LanguageContext.Provider value={{ locale, t, switchLanguage }}>

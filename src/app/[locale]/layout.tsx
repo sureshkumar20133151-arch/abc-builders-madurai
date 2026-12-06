@@ -4,6 +4,9 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import LeadCaptureModal from "@/components/LeadCaptureModal";
+import Analytics from "@/components/Analytics";
+import StructuredData from "@/components/StructuredData";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -167,6 +170,12 @@ export default async function LocaleLayout({
         />
 
         <LanguageProvider initialLocale={safeLocale}>
+          {/* SEO Structured Data Schema */}
+          <StructuredData />
+
+          {/* Marketing Analytics & Pixels */}
+          <Analytics />
+
           {/* Smooth Scroll via Lenis */}
           <SmoothScroll />
 
@@ -176,9 +185,10 @@ export default async function LocaleLayout({
           {/* Main viewport */}
           <main className="flex-1">{children}</main>
           
-          {/* Footer & WhatsApp Floating widget */}
+          {/* Footer, WhatsApp Floating widget & Quick Lead Modal */}
           <Footer />
           <WhatsAppFloat />
+          <LeadCaptureModal />
         </LanguageProvider>
       </body>
     </html>

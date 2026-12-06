@@ -31,12 +31,12 @@ export default function ScrollCanvas() {
   // Unmount loader after fade out
   useEffect(() => {
     if (isLoaded) {
-      const timer = setTimeout(() => setShowLoader(false), 800);
+      const timer = setTimeout(() => setShowLoader(false), 150);
       return () => clearTimeout(timer);
     }
   }, [isLoaded]);
 
-  // Preload Images
+  // Preload Images with Ultra-Quick Launch & Safety Timeout
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
     const dynamicStep = isMobile ? 4 : 2; // Load fewer frames on mobile to save RAM (144 vs 288 frames)
@@ -45,18 +45,27 @@ export default function ScrollCanvas() {
 
     const loadedImages: HTMLImageElement[] = [];
     let loadedCount = 0;
+    const TARGET_CRITICAL_FRAMES = 6; // Ultra-quick launch: only need first 6 frames ready to start smoothly
 
     const onLoad = () => {
       loadedCount++;
-      const progress = Math.round((loadedCount / dynamicTotalFrames) * 100);
+      const progress = Math.min(100, Math.round((loadedCount / TARGET_CRITICAL_FRAMES) * 100));
       setLoadingProgress(progress);
-      if (loadedCount === dynamicTotalFrames) {
+      if (loadedCount >= TARGET_CRITICAL_FRAMES) {
         setIsLoaded(true);
       }
     };
 
+    // Safety timeout: Automatically unlock in max 0.8 seconds even on slow networks so it NEVER hangs
+    const safetyTimer = setTimeout(() => {
+      setLoadingProgress(100);
+      setIsLoaded(true);
+    }, 800);
+
     // Load first frame immediately for LCP
     const tempImg = document.createElement("img");
+    tempImg.onload = onLoad;
+    tempImg.onerror = onLoad;
     tempImg.src = "/assets/video1/ezgif-frame-001.jpg";
 
     // Populate arrays dynamically based on video lengths
@@ -75,6 +84,7 @@ export default function ScrollCanvas() {
       }
     }
     setImages(loadedImages);
+    return () => clearTimeout(safetyTimer);
   }, []);
 
   // Canvas Drawing & ScrollTrigger Sync
@@ -295,7 +305,7 @@ export default function ScrollCanvas() {
       {/* Premium Loader overlay for assets */}
       {showLoader && (
         <div
-          className={`absolute inset-0 bg-brand-night flex flex-col justify-center items-center z-50 transition-opacity duration-700 ease-in-out ${
+          className={`absolute inset-0 bg-brand-night flex flex-col justify-center items-center z-50 transition-opacity duration-200 ease-in-out ${
             isLoaded ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
@@ -466,7 +476,7 @@ export default function ScrollCanvas() {
 
       {/* Technical label for 3D Visualisation */}
       <div className="absolute top-24 left-8 md:left-12 font-mono text-[9px] text-white/50 border border-white/20 px-2 py-0.5 rounded tracking-widest uppercase">
-        {t.hero.visualBadge}
+        {t.hero.badge}
       </div>
     </div>
   );
