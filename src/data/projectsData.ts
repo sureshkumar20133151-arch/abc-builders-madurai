@@ -96,14 +96,15 @@ export const ALL_PROJECTS: ProjectItem[] = [
     desc: "South Indian contemporary bungalow incorporating strict Vastu compliance across the master bedroom (South-West) and kitchen (South-East), featuring a custom Burma teak main door and interlocking granite driveway.",
     quote: "Structural inspection verified M25 concrete curing was perfectly done. Quality is visible in every corner.",
     author: "Senthil Kumar, Professor",
-    glbModel: "/models/villa.glb",
+    glbModel: "/models/modern_villa_g1.glb",
     modelAuthor: "ABC Builders Architectural Studio",
-    cameraOrbit: "45deg 75deg 80%",
+    cameraOrbit: "0deg 75deg 105%",
+    cameraTarget: "auto auto auto",
     rooms360: [
-      { id: "atrium", name: "Grand Living Atrium", tag: "Double Volume", panoramaUrl: "/panoramas/living-room.jpg", specs: "14'0\" Height · Italian Statuario" },
-      { id: "suite", name: "South-West Master Suite", tag: "Private Lounge", panoramaUrl: "/panoramas/master-bedroom.jpg", specs: "Burma Teak · Acoustic UPVC" },
-      { id: "pantry", name: "Modern Island Kitchen", tag: "Fittings", panoramaUrl: "/panoramas/modular-kitchen.jpg", specs: "German Soft-Close · Quartz Counters" },
-      { id: "terrace", name: "Sky Deck Lounge", tag: "Rooftop", panoramaUrl: "/panoramas/sky-terrace.jpg", specs: "WPC Decking · Toughened Glass" }
+      { id: "living-hall", name: "Double-Height Living Hall", tag: "Ground Floor", panoramaUrl: "/panoramas/living-room.jpg", specs: "12'0\" Clear Height · Italian Marble" },
+      { id: "master-suite", name: "Master Bedroom Suite", tag: "First Floor", panoramaUrl: "/panoramas/master-bedroom.jpg", specs: "Burma Teak · Acoustic UPVC" },
+      { id: "modular-kitchen", name: "Vastu Modular Kitchen", tag: "South-East", panoramaUrl: "/panoramas/modular-kitchen.jpg", specs: "Quartz Counters · Concealed Chimney" },
+      { id: "terrace-deck", name: "Rooftop Sky Terrace", tag: "Open Deck", panoramaUrl: "/panoramas/sky-terrace.jpg", specs: "Cool-Roof Reflective Coating · Pergola" }
     ],
     civilSpecs: {
       structure: "Reinforced Column-Beam RCC Frame (IS-456)",
@@ -136,14 +137,15 @@ export const ALL_PROJECTS: ProjectItem[] = [
     desc: "Modern multi-storey commercial office and retail plaza featuring column-free floor plates, structural glazing facade, motorized shutters, and dedicated basement parking.",
     quote: "Zero downtime and crystal-clear engineering execution. Our showroom opened right on the promised date.",
     author: "Arun Alagappan, Managing Director",
-    glbModel: "/models/pandian_residence.glb",
+    glbModel: "/models/modern_villa_g1.glb",
     modelAuthor: "ABC Builders Commercial Division",
-    cameraOrbit: "35deg 75deg 95%",
+    cameraOrbit: "0deg 75deg 105%",
+    cameraTarget: "auto auto auto",
     rooms360: [
-      { id: "showroom", name: "Ground Retail Showroom", tag: "Retail Front", panoramaUrl: "/panoramas/living-room.jpg", specs: "12'6\" Clear Height · Motorized Shutter" },
-      { id: "office-floor", name: "First Floor Corporate Office", tag: "Commercial", panoramaUrl: "/panoramas/master-bedroom.jpg", specs: "VRV Ducting · Toughened Glass" },
-      { id: "pantry-zone", name: "Executive Pantry", tag: "Utility", panoramaUrl: "/panoramas/modular-kitchen.jpg", specs: "Quartz Counters · SS Fixtures" },
-      { id: "roof-deck", name: "Terrace Utility Deck", tag: "Rooftop", panoramaUrl: "/panoramas/sky-terrace.jpg", specs: "Solar Panel Ready · Waterproofed" }
+      { id: "living-hall", name: "Double-Height Living Hall", tag: "Ground Floor", panoramaUrl: "/panoramas/living-room.jpg", specs: "12'0\" Clear Height · Italian Marble" },
+      { id: "master-suite", name: "Master Bedroom Suite", tag: "First Floor", panoramaUrl: "/panoramas/master-bedroom.jpg", specs: "Burma Teak · Acoustic UPVC" },
+      { id: "modular-kitchen", name: "Vastu Modular Kitchen", tag: "South-East", panoramaUrl: "/panoramas/modular-kitchen.jpg", specs: "Quartz Counters · Concealed Chimney" },
+      { id: "terrace-deck", name: "Rooftop Sky Terrace", tag: "Open Deck", panoramaUrl: "/panoramas/sky-terrace.jpg", specs: "Cool-Roof Reflective Coating · Pergola" }
     ],
     civilSpecs: {
       structure: "Heavy-Duty Commercial RCC Frame (IS-456)",
@@ -176,14 +178,15 @@ export const ALL_PROJECTS: ProjectItem[] = [
     desc: "Low-density boutique residential apartments designed with cross-ventilated floor plans, stilt car parking, lift shaft, and landscaped terrace garden.",
     quote: "From soil testing to final key handover, ABC Builders maintained complete transparency in billing and quality.",
     author: "Dr. Kavitha Sundaram, Homeowner",
-    glbModel: "/models/LuxuryVilla_site_draco.glb",
+    glbModel: "/models/modern_villa_g1.glb",
     modelAuthor: "ABC Builders Residential Division",
-    cameraOrbit: "40deg 75deg 85%",
+    cameraOrbit: "0deg 75deg 105%",
+    cameraTarget: "auto auto auto",
     rooms360: [
-      { id: "lobby", name: "Apartment Living Lounge", tag: "Unit A", panoramaUrl: "/panoramas/living-room.jpg", specs: "Cross-Ventilated · Vitrified Slabs" },
-      { id: "bedroom", name: "Master Bedroom", tag: "Suite", panoramaUrl: "/panoramas/master-bedroom.jpg", specs: "Teak Frame · UPVC Sliders" },
-      { id: "kitchen", name: "Modular Kitchen", tag: "Utility", panoramaUrl: "/panoramas/modular-kitchen.jpg", specs: "Granite Top · Chimney Duct" },
-      { id: "terrace", name: "Community Terrace Garden", tag: "Rooftop", panoramaUrl: "/panoramas/sky-terrace.jpg", specs: "Pergola Seating · Cool-Roof" }
+      { id: "living-hall", name: "Double-Height Living Hall", tag: "Ground Floor", panoramaUrl: "/panoramas/living-room.jpg", specs: "12'0\" Clear Height · Italian Marble" },
+      { id: "master-suite", name: "Master Bedroom Suite", tag: "First Floor", panoramaUrl: "/panoramas/master-bedroom.jpg", specs: "Burma Teak · Acoustic UPVC" },
+      { id: "modular-kitchen", name: "Vastu Modular Kitchen", tag: "South-East", panoramaUrl: "/panoramas/modular-kitchen.jpg", specs: "Quartz Counters · Concealed Chimney" },
+      { id: "terrace-deck", name: "Rooftop Sky Terrace", tag: "Open Deck", panoramaUrl: "/panoramas/sky-terrace.jpg", specs: "Cool-Roof Reflective Coating · Pergola" }
     ],
     civilSpecs: {
       structure: "Stilt+3 Seismic Zone-III RCC Frame (IS-456)",
