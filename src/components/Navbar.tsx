@@ -3,10 +3,10 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { Menu, X, Sun, Moon, Globe } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 
 export default function Navbar() {
-  const { locale, t, switchLanguage } = useLanguage();
+  const { locale, t } = useLanguage();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -127,30 +127,6 @@ export default function Navbar() {
 
           {/* Action Controls & CTA */}
           <div className="hidden lg:flex items-center gap-6">
-            {/* i18n switcher */}
-            <div className={`flex items-center gap-2 border rounded-full px-3 py-1 text-xs transition-colors ${
-              useWhiteText ? "border-white/20 text-white" : "border-border-subtle"
-            }`}>
-              <Globe className="w-3.5 h-3.5 text-brand-teak" />
-              <button
-                onClick={() => switchLanguage("en")}
-                className={`hover:text-brand-teak transition-colors ${
-                  locale === "en" ? "font-bold text-brand-teak" : useWhiteText ? "text-white/60" : "text-text-secondary"
-                }`}
-              >
-                EN
-              </button>
-              <span className={useWhiteText ? "text-white/20" : "text-border-medium"}>|</span>
-              <button
-                onClick={() => switchLanguage("ta")}
-                className={`hover:text-brand-teak transition-colors ${
-                  locale === "ta" ? "font-bold text-brand-teak" : useWhiteText ? "text-white/60" : "text-text-secondary"
-                }`}
-              >
-                தமிழ்
-              </button>
-            </div>
-
             {/* Theme switcher */}
             <button
               onClick={toggleTheme}
@@ -236,32 +212,6 @@ export default function Navbar() {
         </div>
 
         <div className="mt-auto border-t border-border-subtle pt-6 flex flex-col gap-6">
-          {/* Mobile Locale Switch */}
-          <div className="flex items-center justify-between">
-            <span className="font-ui text-sm text-text-secondary">Language / மொழி:</span>
-            <div className="flex items-center gap-3 border border-border-subtle rounded-full px-4 py-1.5">
-              <button
-                onClick={() => {
-                  switchLanguage("en");
-                  setMobileOpen(false);
-                }}
-                className={`text-sm ${locale === "en" ? "font-bold text-brand-teak" : ""}`}
-              >
-                English
-              </button>
-              <span className="text-border-medium">|</span>
-              <button
-                onClick={() => {
-                  switchLanguage("ta");
-                  setMobileOpen(false);
-                }}
-                className={`text-sm ${locale === "ta" ? "font-bold text-brand-teak" : ""}`}
-              >
-                தமிழ்
-              </button>
-            </div>
-          </div>
-
           {/* Mobile CTA */}
           <Link
             href={`/${locale}/contact`}
